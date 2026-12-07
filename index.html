@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1020">
+<title>Handball Reaction Trainer · 0.6</title>
+<style>
+:root{--bg:#0a1020;--panel:#151f32;--panel2:#1d2b43;--line:#30435f;--muted:#a9b8ce;--white:#f7f9fd;--accent:#78b5ff}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}button,input,select{font:inherit}.app{max-width:1100px;margin:auto;padding:16px 0 32px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.brand{font-weight:950;letter-spacing:.08em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.2em;margin-top:3px}.version{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:7px 10px}
+h1{font-size:clamp(28px,5vw,44px);margin:8px 0}h2{font-size:20px;margin:0 0 14px}p{color:var(--muted);line-height:1.5}.intro{margin:0 0 18px}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:17px;margin-bottom:14px}.soft{background:var(--panel2)}.field{margin-bottom:14px}label{display:block;color:var(--muted);font-size:13px;font-weight:750;margin-bottom:7px}select,input[type=number]{width:100%;background:#0d1728;color:white;border:1px solid var(--line);border-radius:11px;padding:12px;font-size:16px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip,.mode{border:1px solid var(--line);background:#0d1728;color:#edf3fc;border-radius:12px;padding:10px 13px;font-weight:750;cursor:pointer}.chip.active,.mode.active{border:2px solid #8abaff;background:#1b3a61;box-shadow:0 0 0 1px #8abaff inset}.modegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.mode{text-align:left;padding:13px}.mode strong{display:block}.mode span{display:block;color:var(--muted);font-size:12px;margin-top:4px;font-weight:500}.btn{border:0;border-radius:13px;padding:14px 18px;font-weight:900;cursor:pointer}.primary{background:#78b5ff;color:#081426}.secondary{background:#263751;color:#fff;border:1px solid #415674}.danger{background:#71313b;color:white}.full{width:100%}.hint{font-size:12px;color:var(--muted)}.mode-note{margin:8px 0 0}.hidden{display:none!important}.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.build-title{font-weight:850;font-size:18px;margin-bottom:8px}
+#workout{display:none}.stage{min-height:57vh;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border-radius:24px;padding:20px;overflow:hidden;background:#1a2639;border:1px solid #3b4d68}.stage-meta{position:absolute;top:15px;left:18px;right:18px;display:flex;justify-content:space-between;font-size:12px;font-weight:850}.stage-kicker{font-size:clamp(12px,2vw,20px);font-weight:850;letter-spacing:.12em;opacity:.9}.signal-main{font-size:clamp(105px,26vw,270px);line-height:.95;font-weight:1000;letter-spacing:-.06em;text-shadow:0 7px 24px #0003;display:flex;align-items:center;justify-content:center;gap:.12em;flex-wrap:wrap}.signal-number{font-size:clamp(110px,29vw,300px)}.signal-arrow{font-size:clamp(100px,25vw,250px)}.signal-color{font-size:clamp(34px,8vw,82px);font-weight:1000;letter-spacing:.02em}.signal-instruction{font-size:clamp(20px,4.4vw,40px);font-weight:950;margin-top:16px;line-height:1.1}.signal-detail{font-size:clamp(13px,2.4vw,20px);margin-top:10px;opacity:.88}.stage-bottom{position:absolute;bottom:15px;font-size:12px;opacity:.85}.stage.countdown .signal-main{font-size:clamp(100px,24vw,240px)}.stage.rest{background:#25364f}.bar{height:8px;background:#0d1728;border-radius:20px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;width:0;background:#78b5ff}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat{background:#0d1728;border:1px solid var(--line);border-radius:12px;padding:11px}.stat b{display:block;font-size:21px}.stat span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.footer{text-align:center;color:#8190a6;font-size:11px;margin-top:18px}
+#workout.fullscreen{position:fixed;inset:0;z-index:20;background:#070d18;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);display:flex;flex-direction:column;justify-content:center;max-width:none;overflow:auto}#workout.fullscreen .stage{flex:1;min-height:0}#workout.fullscreen .signal-main{font-size:clamp(130px,35vw, min(48vh,420px))}#workout.fullscreen .signal-number{font-size:clamp(150px,40vw, min(52vh,470px))}#workout.fullscreen .signal-arrow{font-size:clamp(130px,34vw, min(48vh,420px))}#workout.fullscreen .signal-color{font-size:clamp(40px,10vw,100px)}#workout.fullscreen .bar{flex:none}#workout.fullscreen .stats{flex:none}#workout.fullscreen .actions{justify-content:center}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.panel{padding:15px}.stage{min-height:52vh}}
+@media(orientation:landscape) and (max-height:560px){.stage{min-height:72vh}.signal-main{font-size:clamp(90px,24vh,220px)}#workout.fullscreen .signal-main{font-size:clamp(110px,34vh,300px)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="version">PROTOTYP · v0.6</div></header>
+<main id="setup">
+<h1>Reaktion. Bewegung. Handball.</h1><p class="intro">Bewegungsfolgen und Reaktionssignale individuell kombinieren – direkt über iPhone oder iPad.</p>
+<div class="layout"><section>
+<div class="panel"><h2>1 · Trainingsmodus</h2><div class="modegrid" id="modes">
+<button class="mode active" data-mode="color"><strong>🎨 Farben</strong><span>Farbsignal anlaufen</span></button>
+<button class="mode" data-mode="direction"><strong>↔ Richtungen</strong><span>8 Bewegungsrichtungen</span></button>
+<button class="mode" data-mode="number"><strong>🔢 Zahlen</strong><span>Ziele 1 bis 12</span></button>
+<button class="mode" data-mode="handball"><strong>🤾 Handball</strong><span>Abwehr- und Laufaktionen</span></button>
+<button class="mode" data-mode="cognitive"><strong>🧠 Entscheiden</strong><span>Regel merken und reagieren</span></button>
+<button class="mode" data-mode="combo"><strong>⚡ Kombination</strong><span>Farbe + Zahl + Richtung</span></button>
+</div></div>
+<div class="panel"><h2>2 · Signale konfigurieren</h2>
+<div class="field"><label>Welche Signalebenen sollen erscheinen?</label><div class="chips" id="layers">
+<button class="chip active" data-layer="color">Farben</button><button class="chip" data-layer="number">Zahlen</button><button class="chip" data-layer="direction">Pfeile</button>
+</div><p class="hint mode-note">Beliebig kombinierbar. Mindestens eine Signalebene muss aktiv sein.</p></div>
+<div id="signalOptions"></div>
+<div class="field" id="arrowRoleField"><label>Pfeilfunktion</label><select id="arrowRole">
+<option value="action">Bewegungsaufgabe am erreichten Hütchen</option>
+<option value="center">Pfeil = Laufrichtung aus der Mitte</option>
+<option value="alternate">Im Wechsel: Farbe = Hütchen, Pfeil = Laufrichtung</option>
+</select><p class="hint">Die Hütchenpositionen legt der Trainer selbst fest. Farben haben keine festgelegte Richtung. Pfeile zeigen die Laufrichtung aus Sicht des Spielers an.</p></div>
+<div class="field" id="numberTaskField"><label>Zahlenaufgabe</label><select id="numberTask">
+<option value="call">Zahl laut rufen</option>
+<option value="add">Fortlaufend addieren</option>
+<option value="subtract">Fortlaufend subtrahieren</option>
+<option value="parity">Gerade oder ungerade erkennen</option>
+<option value="countdown">Rückwärts zählen</option>
+</select><p class="hint" id="numberTaskHint">Die Zahl wird laut ausgesprochen.</p></div>
+<p class="hint" id="modeHint"></p></div>
+</section>
+<aside>
+<div class="panel"><h2>3 · Bewegungssteuerung</h2>
+<div class="field"><label>Bewegungsablauf</label><select id="movementMode"><option value="both">Beide Varianten auswählbar</option><option value="reset">Immer zur Startposition zurück</option><option value="flow">Fortlaufende Bewegungsfolge</option></select></div>
+<div class="field hidden" id="movementChoiceField"><label>Bewegungsart für diese Einheit</label><select id="movementChoice"><option value="reset">Einzelreaktion · nach jeder Aktion zurück zur Mitte</option><option value="flow">Bewegungsfolge · von der aktuellen Position weiter</option></select></div>
+<div class="field"><label>Signalsteuerung</label><select id="signalMode"><option value="both">Beide Varianten auswählbar</option><option value="random">Zufällig und unvorhersehbar</option><option value="sequence">Feste Reihenfolge</option></select></div>
+<div class="field hidden" id="signalChoiceField"><label>Signalausgabe für diese Einheit</label><select id="signalChoice"><option value="random">Zufällige Signale</option><option value="sequence">Eigene feste Reihenfolge</option></select></div>
+<div class="field hidden" id="sequenceField"><label>Eigene Signalfolge (Komma-getrennt; Kombinationen mit +)</label><input id="sequenceInput" placeholder="z. B. ROT+7+←, BLAU+12+↑"><p class="hint">Mögliche Einträge: ROT, BLAU, GELB, GRÜN · Zahlen 1–12 · Pfeile ← → ↑ ↓ ↖ ↗ ↙ ↘ ↺. Kombinationen mit + verbinden.</p></div>
+<div class="row"><div class="field"><label>Arbeitszeit (Sek.)</label><input id="work" type="number" min="10" max="180" value="30"></div><div class="field"><label>Pause (Sek.)</label><input id="rest" type="number" min="5" max="120" value="20"></div></div>
+<div class="row"><div class="field"><label>Durchgänge</label><input id="rounds" type="number" min="1" max="12" value="5"></div><div class="field"><label>Reaktionsgeschwindigkeit</label><select id="reactionSpeed"><option value="slow">Ruhig · 3–5 s</option><option value="normal" selected>Normal · 1,5–3 s</option><option value="fast">Schnell · 0,8–1,8 s</option></select></div></div>
+<div class="field"><label>Kognitive Schwierigkeit · wie viele Informationen gleichzeitig?</label><div class="chips" id="difficulty"><button class="chip" data-diff="easy">Leicht · 1</button><button class="chip active" data-diff="medium">Mittel · bis 2</button><button class="chip" data-diff="hard">Schwer · bis 3</button></div><p class="hint" id="difficultyHint">Mittel: bis zu zwei ausgewählte Signalebenen werden gleichzeitig angezeigt.</p></div>
+<div class="field"><label>Countdown</label><select id="countdown"><option value="3">3 Sekunden</option><option value="5" selected>5 Sekunden</option><option value="0">Ohne Countdown</option></select></div>
+<button class="btn primary full" id="startBtn">TRAINING STARTEN →</button></div>
+<div class="panel soft"><div class="build-title" id="buildTitle">Aufbau · Farben</div><p id="buildText">Vier farbige Hütchen im Quadrat. Spieler startet in der Mitte.</p><p class="hint" id="buildEquipment">Material: 4 farbige Hütchen · Startmarkierung · iPad</p></div>
+</aside></div></main>
+
+<section id="workout">
+<div class="actions" style="justify-content:space-between;margin-bottom:10px"><button class="btn secondary" id="exitBtn">← Einstellungen</button><span class="hint" id="phaseLabel">BEREIT</span></div>
+<div class="stage" id="stage"><div class="stage-meta"><span id="roundLabel">DURCHGANG 1 / 5</span><span id="timeLabel">00:30</span></div><div class="stage-kicker" id="stageKicker">NÄCHSTE AKTION</div><div class="signal-main" id="signal">BEREIT?</div><div class="signal-instruction" id="instruction">Auf das Signal warten</div><div class="signal-detail" id="stageHint">Nach dem Start geht es los.</div><div class="stage-bottom" id="positionLabel">Position: Start</div></div>
+<div class="bar"><i id="progress"></i></div><div class="stats"><div class="stat"><b id="signalCount">0</b><span>Signale</span></div><div class="stat"><b id="roundCount">0 / 5</b><span>Runden fertig</span></div><div class="stat"><b id="elapsed">00:00</b><span>Trainingszeit</span></div></div>
+<div class="actions"><button class="btn primary" id="pauseBtn">Ⅱ Pause</button><button class="btn secondary" id="nextBtn">Nächstes Signal</button><button class="btn danger" id="stopBtn">Beenden</button></div>
+</section>
+<section id="summary" class="hidden"><div class="panel" style="text-align:center;padding:28px"><div style="font-size:48px">🏁</div><h1>Training geschafft!</h1><p>Gute Einheit. Achte auf saubere Bewegungen und ausreichend Erholung.</p><div class="stats"><div class="stat"><b id="sumSignals">0</b><span>Signale</span></div><div class="stat"><b id="sumRounds">0</b><span>Runden</span></div><div class="stat"><b id="sumTime">00:00</b><span>Zeit</span></div></div><button class="btn primary full" id="againBtn">Neue Übung einstellen</button></div></section>
+<div class="footer">Handball Reaction Trainer · v0.6</div></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let mode='color',difficulty='medium',layers=['color'],running=false,paused=false,phase='idle',round=1,signals=0,doneRounds=0,elapsed=0,phaseLeft=0,signalTimer=null,tickTimer=null,sequenceIndex=0,workSeconds=30,restSeconds=20,totalRounds=5,currentPosition='Start',sessionSequence=[];
+const palette={red:{label:'ROT',hex:'#ef4444',ink:'#fff'},blue:{label:'BLAU',hex:'#347cf6',ink:'#fff'},yellow:{label:'GELB',hex:'#f5d447',ink:'#111827'},green:{label:'GRÜN',hex:'#29b978',ink:'#fff'}};
+const dirs=[{key:'NW',glyph:'↖',label:'Diagonal vorwärts links'},{key:'N',glyph:'↑',label:'Vorwärts'},{key:'NE',glyph:'↗',label:'Diagonal vorwärts rechts'},{key:'W',glyph:'←',label:'Seitlich links'},{key:'E',glyph:'→',label:'Seitlich rechts'},{key:'SW',glyph:'↙',label:'Diagonal rückwärts links'},{key:'S',glyph:'↓',label:'Rückwärts'},{key:'SE',glyph:'↘',label:'Diagonal rückwärts rechts'},{key:'HOME',glyph:'↺',label:'Zur Startposition'}];
+const handballActions=[{key:'shuffleL',glyph:'⇦',label:'Seitlich nach links verschieben'},{key:'shuffleR',glyph:'⇨',label:'Seitlich nach rechts verschieben'},{key:'stepL',glyph:'↖',label:'Heraustreten links'},{key:'stepR',glyph:'↗',label:'Heraustreten rechts'},{key:'block',glyph:'✋',label:'Blockhaltung einnehmen'},{key:'drop',glyph:'↓',label:'Tief gehen / abtauchen'},{key:'retreat',glyph:'↙',label:'Kontrolliert rückwärts lösen'},{key:'recover',glyph:'↺',label:'Zur Grundposition zurückkehren'}];
+let options={colors:['red','blue','yellow','green'],numbers:Array.from({length:12},(_,i)=>String(i+1)),directions:dirs.map(x=>x.key),actions:handballActions.map(x=>x.key)};
+let numberTotal=0,numberLast=0,alternateCue='color';
+const builds={
+ color:['Aufbau · Farben','Vier farbige Hütchen im Quadrat um eine zentrale Startmarkierung. Signal-Farbe anlaufen, Hütchen antippen und – je nach Bewegungsmodus – zur Mitte zurück oder direkt auf das nächste Signal reagieren.','4 farbige Hütchen · zentrale Startmarkierung'],
+ direction:['Aufbau · Richtungen','Zentrale Startposition mit acht Bewegungsräumen: vorne, hinten, links, rechts und diagonal. Genügend Platz für sichere Richtungswechsel lassen.','Zentrale Startmarkierung · optional 4–8 Hütchen zur Orientierung'],
+ number:['Aufbau · Zahlen 1–12','Nummerierte Ziele im Halbkreis oder in zwei Reihen aufstellen. Die Nummer auf dem iPad bestimmt das Ziel. Bei 1–12 entsprechend viele Markierungen nutzen oder Ziele auf Matten/Markierungstellern nummerieren.','1–12 nummerierte Markierungen · zentrale Startposition'],
+ handball:['Aufbau · Handball','Zentrale Abwehrposition markieren. Zwei seitliche Hütchen links/rechts als Heraustrittspunkte setzen; optional zwei flache Hürden seitlich oder vor der Position. Jede Aktion ist eindeutig links oder rechts benannt.','2–4 Hütchen · zentrale Markierung · optional 2 niedrige Hürden · optional Handball'],
+ cognitive:['Aufbau · Entscheiden','Drei oder vier Farbhütchen im Halbkreis. Vor Beginn die Regel erklären: Farbe, Zahl oder Pfeil kann eine Aktion auslösen; bei „STOPP“ bewusst keine Bewegung ausführen.','3–4 Farbhütchen · Nummern bei Bedarf · zentrale Startposition'],
+ combo:['Aufbau · Kombination','Der Trainer stellt die vier farbigen Hütchen frei um die zentrale Startposition auf und legt die Zuordnung fest. Ein Farbsignal bedeutet: das Hütchen dieser Farbe anlaufen. Ein Richtungspfeil bedeutet: aus der Mitte in die angezeigte Richtung laufen. Zahlen lösen die gewählte Denkaufgabe aus; Bewegungs-Pfeile bestimmen die Aktion am erreichten Hütchen.','4 farbige Hütchen · zentrale Startposition · optional nummerierte Markierungen']
+};
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function selected(arr,kind){return arr.includes(kind)}
+function renderChoices(title,items,key,selectedKeys,colour=false){
+ return `<div class="field"><label>${title}</label><div class="chips">${items.map(x=>{let k=typeof x==='string'?x:x.key,l=typeof x==='string'?x:x.label;let style=colour?`background:${palette[k].hex};color:${palette[k].ink};border-color:${selectedKeys.includes(k)?'#fff':'#30435f'};opacity:${selectedKeys.includes(k)?1:.48}`:'';return `<button type="button" class="chip ${selectedKeys.includes(k)?'active':''}" data-opt="${key}" data-val="${k}" style="${style}">${l}</button>`}).join('')}</div></div>`;
+}
+function renderSignalOptions(){
+ let out='';
+ if(layers.includes('color'))out+=renderChoices('Verfügbare Farben',Object.keys(palette).map(k=>({key:k,label:palette[k].label})),'colors',options.colors,true);
+ if(layers.includes('number'))out+=renderChoices('Zahlenbereich (1–12)',options.numbers,'numbers',options.numbers);
+ if(layers.includes('direction')){const arrowItems=$('arrowRole').value==='action'?dirs.filter(x=>x.key!=='HOME'):dirs.filter(x=>x.key!=='HOME');out+=renderChoices($('arrowRole').value==='action'?'Bewegungsbefehle':'Zielrichtungen aus der Mitte',arrowItems,'directions',options.directions);}
+ if(mode==='handball')out+=renderChoices('Handballaktionen',handballActions,'actions',options.actions);
+ $('signalOptions').innerHTML=out||'<p class="hint">Bitte mindestens eine Signalebene aktivieren.</p>';
+ const hints={color:'Farben stehen für die farbigen Ziele. Du kannst weitere Signalebenen zuschalten.',direction:'Pfeile geben die Bewegungsrichtung an. Auch diagonale Richtungen und Rückkehr zur Startposition sind möglich.',number:'Die Zahl benennt das nummerierte Ziel. Aktiviere beliebig viele Ziele von 1 bis 12.',handball:'Handballaktionen sind ausdrücklich links/rechts unterschieden. Kombiniere sie mit Farbe, Zahl oder Pfeil.',cognitive:'Der Spieler muss die vereinbarte Regel behalten und auch bewusst Signale ignorieren können.',combo:'Farbe, Zahl und Pfeil können einzeln oder gleichzeitig aktiviert werden.'};
+ $('modeHint').textContent=hints[mode];
+ $('arrowRoleField').classList.toggle('hidden',!layers.includes('direction'));
+ $('numberTaskField').classList.toggle('hidden',!layers.includes('number'));
+ const b=builds[mode];$('buildTitle').textContent=b[0];$('buildText').textContent=b[1];$('buildEquipment').textContent='Material: '+b[2]+' · iPad am Spielfeldrand';
+}
+function updateMode(){
+ document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x.dataset.mode===mode));
+ const presets={color:['color'],direction:['direction'],number:['number'],handball:['direction'],cognitive:['color'],combo:['color','number','direction']};
+ layers=presets[mode]||['color'];
+ document.querySelectorAll('[data-layer]').forEach(x=>x.classList.toggle('active',layers.includes(x.dataset.layer)));
+ renderSignalOptions();
+}
+function effectiveMovement(){const v=$('movementMode').value;return v==='both'?$('movementChoice').value:v}
+function effectiveSignal(){const v=$('signalMode').value;return v==='both'?$('signalChoice').value:v}
+function parseSequenceItem(item){
+ const map={'links':'W','←':'W','rechts':'E','→':'E','vor':'N','vorwärts':'N','↑':'N','zurück':'S','rückwärts':'S','↓':'S','↖':'NW','↗':'NE','↙':'SW','↘':'SE','start':'HOME','↺':'HOME'};
+ const out={colour:null,number:null,direction:null};
+ const tokens=item.split('+').map(x=>x.trim()).filter(Boolean);
+ for(const token of tokens){
+  const low=token.toLowerCase(),dir=map[low]||token.toUpperCase();
+  if(dirs.some(d=>d.key===dir)){out.direction=dir;continue}
+  if(/^(1[0-2]|[1-9])$/.test(token)){out.number=token;continue}
+  const c=Object.keys(palette).find(k=>palette[k].label.toLowerCase()===low);
+  if(c){out.colour=c;continue}
+  return null;
+ }
+ return out;
+}
+function getSignalFromSequence(){
+ const raw=$('sequenceInput').value.trim();
+ if(!raw)return null;
+ const items=raw.split(',').map(x=>x.trim()).filter(Boolean);
+ if(!items.length)return null;
+ const item=items[sequenceIndex++%items.length];
+ return parseSequenceItem(item);
+}
+function effectiveLayers(){
+ const maxCount=difficulty==='easy'?1:difficulty==='medium'?2:3;
+ const active=layers.slice();
+ if(active.length<=maxCount)return active;
+ // Randomly select the allowed number of active information channels for this signal.
+ const pool=active.slice(),chosen=[];
+ while(chosen.length<maxCount&&pool.length){chosen.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])}
+ return chosen;
+}
+function arrowTargetMap(key){
+ const d=dirs.find(x=>x.key===key);
+ return d?{name:d.label,glyph:d.glyph}:null;
+}
+function movementAction(key){
+ const map={
+  N:{glyph:'↑',label:'Am Hütchen hochspringen'},
+  S:{glyph:'↓',label:'Am Hütchen tief gehen / abtauchen'},
+  W:{glyph:'←',label:'Am Hütchen seitlich nach links verschieben'},
+  E:{glyph:'→',label:'Am Hütchen seitlich nach rechts verschieben'},
+  NE:{glyph:'↗',label:'Am Hütchen explosiv nach vorne rechts heraustreten'},
+  NW:{glyph:'↖',label:'Am Hütchen explosiv nach vorne links heraustreten'},
+  SW:{glyph:'↙',label:'Am Hütchen kontrolliert nach hinten links lösen'},
+  SE:{glyph:'↘',label:'Am Hütchen kontrolliert nach hinten rechts lösen'},
+  HOME:{glyph:'↺',label:'Zur zentralen Startposition zurückkehren'}
+ };
+ return map[key]||null;
+}
+function createSignal(){
+ const shownLayers=effectiveLayers();
+ let colour=shownLayers.includes('color')?pick(options.colors):null;
+ let number=shownLayers.includes('number')?pick(options.numbers):null;
+ let direction=shownLayers.includes('direction')?pick(options.directions.filter(x=>x!=='HOME').length?options.directions.filter(x=>x!=='HOME'):dirs.map(x=>x.key)):null;
+ let action=null,target=null,targetSource=null;
+ const role=$('arrowRole').value;
+ const signalMode=effectiveSignal();
+ if(signalMode==='sequence'){
+  const item=getSignalFromSequence();
+  if(item){colour=item.colour||colour;number=item.number||number;direction=item.direction||direction}
+ }
+ if(role==='alternate'&&shownLayers.includes('color')&&shownLayers.includes('direction')){
+  if(alternateCue==='color'){direction=null;target=null;targetSource='Farbsignal';alternateCue='direction'}
+  else{colour=null;const key=direction||pick(['NW','NE','SW','SE']);direction=key;target=arrowTargetMap(key);targetSource='Richtungspfeil';alternateCue='color'}
+ }else if(role==='center'&&direction){
+  target=arrowTargetMap(direction);targetSource='Richtungspfeil';
+ }else if(role==='action'&&direction){
+  action=movementAction(direction);
+ }
+ if(mode==='handball'&&!action&&shownLayers.includes('direction'))action=movementAction(direction);
+ return {colour,number,direction,action,target,targetSource,shownLayers};
+}
+function signalMarkup(s){
+ let parts=[];
+ if(s.colour)parts.push(`<span class="signal-color">${palette[s.colour].label}</span>`);
+ if(s.number)parts.push(`<span class="signal-number">${s.number}</span>`);
+ if(s.direction){
+  const glyph=s.targetSource==='Richtungspfeil'?(arrowTargetMap(s.direction)?.glyph||''):(movementAction(s.direction)?.glyph||dirs.find(x=>x.key===s.direction)?.glyph||'');
+  if(glyph)parts.push(`<span class="signal-arrow">${glyph}</span>`);
+ }
+ return parts.join('');
+}
+function updatePosition(s){
+ if(s.target)currentPosition=s.target.name;
+ else if(s.direction==='HOME'||s.action?.key==='recover')currentPosition='Startposition';
+ else if(s.action)currentPosition=s.action.label;
+}
+function numberInstruction(n){
+ if(!n)return '';
+ const value=Number(n),task=$('numberTask').value;
+ if(task==='call')return `Zahl laut rufen: ${value}`;
+ if(task==='add'){const previous=numberTotal;numberTotal+=value;return `Addieren: ${previous} + ${value} = ${numberTotal}`;}
+ if(task==='subtract'){const previous=numberTotal;numberTotal-=value;return `Subtrahieren: ${previous} − ${value} = ${numberTotal}`;}
+ if(task==='parity')return `${value%2===0?'GERADE':'UNGERADE'} – laut sagen`;
+ if(task==='countdown'){numberLast=value;return `Bei ${value} starten und rückwärts zählen`;}
+ return `Zahl ${value}`;
+}
+function showSignal(){
+ if(!running||paused||phase!=='work')return;
+ const s=createSignal();updatePosition(s);
+ const bg=s.colour?palette[s.colour].hex:'#1d2a40',ink=s.colour?palette[s.colour].ink:'#fff';
+ $('stage').style.background=bg;$('signal').innerHTML=signalMarkup(s)||'!';
+ $('signal').style.color=ink;
+ const tasks=[];
+ if(s.target)tasks.push(`Ziel: ${s.target.name} (${s.targetSource})`);
+ 
+ if(s.number)tasks.push(numberInstruction(s.number));
+ if(s.action)tasks.push(s.action.label);
+ else if(s.direction&&s.targetSource==='Richtungspfeil')tasks.push('Pfeil zeigt das Ziel aus der Mitte');
+ $('instruction').textContent=tasks.join(' · ')||(s.colour?'':'Auf das Signal reagieren');
+ $('stageHint').textContent='Farbe = Ziel · Zahl = Denkaufgabe · Pfeil = Bewegungsaufgabe oder Zielrichtung (je nach Einstellung). '+(effectiveMovement()==='reset'?'Nach jeder Aktion zur zentralen Startposition zurückkehren.':effectiveMovement()==='flow'?'Von der aktuellen Position aus direkt weiterbewegen.':'Ablauf gemäß gewähltem Bewegungsmodus.');
+ $('positionLabel').textContent='Letztes Ziel / Position: '+currentPosition;
+ signals++;$('signalCount').textContent=signals;beep();
+}
+function beep(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.frequency.value=720;g.gain.value=.045;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.08);o.onended=()=>c.close()}catch(e){}}
+function scheduleSignal(){
+ clearTimeout(signalTimer);
+ if(!running||paused||phase!=='work')return;
+ const ranges={slow:[3,5],normal:[1.5,3],fast:[.8,1.8]};
+ const [min,max]=ranges[$('reactionSpeed').value]||ranges.normal;
+ signalTimer=setTimeout(()=>{showSignal();scheduleSignal()},(min+Math.random()*(max-min))*1000);
+}
+function fmt(t){t=Math.max(0,Math.ceil(t));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
+function stats(){$('roundLabel').textContent='DURCHGANG '+round+' / '+totalRounds;$('roundCount').textContent=doneRounds+' / '+totalRounds;$('elapsed').textContent=fmt(elapsed);$('timeLabel').textContent=fmt(phaseLeft);const base=phase==='work'?workSeconds:restSeconds;$('progress').style.width=(100*(base-phaseLeft)/base)+'%'}
+function beginPhase(p){clearTimeout(signalTimer);phase=p;phaseLeft=p==='work'?workSeconds:restSeconds;$('phaseLabel').textContent=p==='work'?'BELASTUNG':'PAUSE';$('stage').classList.toggle('rest',p==='rest');$('stage').style.background=p==='work'?'#1a2639':'#25364f';$('signal').textContent=p==='work'?'LOS!':'PAUSE';$('signal').style.color='#fff';$('instruction').textContent=p==='work'?'Auf das nächste Signal reagieren':'Locker bleiben und durchatmen';$('stageHint').textContent=p==='work'?'Die Signale kommen im eingestellten Abstand.':'Nächster Durchgang startet automatisch.';if(p==='work'){showSignal();scheduleSignal()}stats()}
+function finish(){clearInterval(tickTimer);clearTimeout(signalTimer);running=false;paused=false;$('workout').classList.remove('fullscreen');$('workout').style.display='none';$('summary').classList.remove('hidden');$('sumSignals').textContent=signals;$('sumRounds').textContent=doneRounds;$('sumTime').textContent=fmt(elapsed)}
+function tick(){if(!running||paused)return;elapsed++;phaseLeft--;stats();if(phaseLeft<=0){if(phase==='work'){doneRounds++;if(round>=totalRounds){finish();return}beginPhase('rest')}else{round++;beginPhase('work')}}}
+function start(){if(!layers.length){alert('Bitte mindestens eine Signalebene auswählen.');return}
+ if(effectiveSignal()==='sequence'&&!$('sequenceInput').value.trim()){alert('Bitte eine feste Signalfolge eingeben oder zufällige Signale auswählen.');return}
+ if(effectiveSignal()==='sequence'&&$('sequenceInput').value.split(',').some(x=>!parseSequenceItem(x.trim()))){alert('Die Signalfolge enthält ein unbekanntes Signal. Nutze z. B. ROT+7+← oder BLAU+12+↑.');return}workSeconds=Math.max(10,Math.min(180,+$('work').value||30));restSeconds=Math.max(5,Math.min(120,+$('rest').value||20));totalRounds=Math.max(1,Math.min(12,+$('rounds').value||5));signals=0;elapsed=0;round=1;doneRounds=0;sequenceIndex=0;currentPosition='Start';numberTotal=0;numberLast=0;alternateCue='color';running=true;paused=false;$('setup').style.display='none';$('summary').classList.add('hidden');$('workout').style.display='flex';$('workout').classList.add('fullscreen');$('signalCount').textContent='0';$('roundCount').textContent='0 / '+totalRounds;
+ let count=+$('countdown').value;if(count>0){phase='countdown';phaseLeft=count;$('phaseLabel').textContent='STARTET GLEICH';$('signal').textContent=count;$('instruction').textContent='Bereit machen!';$('stageHint').textContent='Gleich beginnt der erste Durchgang';let n=count;const c=setInterval(()=>{if(!running||paused){clearInterval(c);return}n--;$('signal').textContent=n>0?n:'LOS!';if(n<=0){clearInterval(c);beginPhase('work')}},1000)}else beginPhase('work');
+ clearInterval(tickTimer);tickTimer=setInterval(tick,1000);
+}
+function pause(){if(!running)return;paused=!paused;$('pauseBtn').textContent=paused?'▶ Fortsetzen':'Ⅱ Pause';$('phaseLabel').textContent=paused?'PAUSIERT':phase==='work'?'BELASTUNG':'PAUSE';if(paused){clearTimeout(signalTimer);$('instruction').textContent='Training pausiert'}else if(phase==='work')scheduleSignal()}
+function reset(){clearInterval(tickTimer);clearTimeout(signalTimer);running=false;$('workout').classList.remove('fullscreen');$('workout').style.display='none';$('summary').classList.add('hidden');$('setup').style.display='block'}
+$('modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;mode=b.dataset.mode;updateMode()});
+$('layers').addEventListener('click',e=>{const b=e.target.closest('[data-layer]');if(!b)return;const k=b.dataset.layer;if(layers.includes(k)){if(layers.length===1)return;layers=layers.filter(x=>x!==k)}else layers.push(k);document.querySelectorAll('[data-layer]').forEach(x=>x.classList.toggle('active',layers.includes(x.dataset.layer)));renderSignalOptions()});
+$('signalOptions').addEventListener('click',e=>{const b=e.target.closest('[data-opt]');if(!b)return;const k=b.dataset.opt,v=b.dataset.val;const arr=options[k];if(!arr)return;const i=arr.indexOf(v);if(i>=0){if(arr.length===1)return;arr.splice(i,1)}else arr.push(v);renderSignalOptions()});
+function updateControlChoices(){
+ $('movementChoiceField').classList.toggle('hidden',$('movementMode').value!=='both');
+ $('signalChoiceField').classList.toggle('hidden',$('signalMode').value!=='both');
+ const selectedSignal=effectiveSignal();
+ $('sequenceField').classList.toggle('hidden',selectedSignal!=='sequence');
+}
+$('arrowRole').addEventListener('change',renderSignalOptions);
+$('numberTask').addEventListener('change',()=>{
+ const hints={call:'Die angezeigte Zahl laut rufen.',add:'Jede neue Zahl zur laufenden Summe addieren. Die App zeigt die Rechenaufgabe als Gedächtnisstütze.',subtract:'Jede neue Zahl von der laufenden Summe abziehen. Die App zeigt die Rechenaufgabe als Gedächtnisstütze.',parity:'Bei jeder Zahl laut „gerade“ oder „ungerade“ sagen.',countdown:'Die angezeigte Zahl merken und ab dort rückwärts zählen.'};
+ $('numberTaskHint').textContent=hints[$('numberTask').value];
+});
+$('signalMode').addEventListener('change',updateControlChoices);
+$('signalChoice').addEventListener('change',updateControlChoices);
+$('movementMode').addEventListener('change',updateControlChoices);
+$('difficulty').addEventListener('click',e=>{
+ const b=e.target.closest('[data-diff]');if(!b)return;
+ difficulty=b.dataset.diff;
+ document.querySelectorAll('[data-diff]').forEach(x=>x.classList.toggle('active',x===b));
+ const required=difficulty==='easy'?1:difficulty==='medium'?2:3;
+ const preferred=['color','number','direction'];
+ for(const layer of preferred){if(layers.length>=required)break;if(!layers.includes(layer))layers.push(layer)}
+ document.querySelectorAll('[data-layer]').forEach(x=>x.classList.toggle('active',layers.includes(x.dataset.layer)));
+ const descriptions={
+  easy:'Leicht: Eine Information pro Signal. Die App wählt eine der aktivierten Ebenen.',
+  medium:'Mittel: Zwei Informationen pro Signal. Falls nötig, wurden Zahlen/Pfeile automatisch ergänzt.',
+  hard:'Schwer: Farbe, Zahl und Pfeil werden gemeinsam angezeigt.'
+ };
+ $('difficultyHint').textContent=descriptions[difficulty];
+ renderSignalOptions();
+});
+$('startBtn').onclick=start;$('pauseBtn').onclick=pause;$('nextBtn').onclick=()=>{if(running&&!paused&&phase==='work'){showSignal();scheduleSignal()}};
+$('stopBtn').onclick=()=>{if(confirm('Training beenden?'))finish()};$('exitBtn').onclick=()=>{if(confirm('Training verlassen?'))reset()};$('againBtn').onclick=reset;
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&running){e.preventDefault();pause()}});
+updateControlChoices();updateMode();
+})();
+</script>
+</body></html>
