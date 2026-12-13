@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "Handball Reaction Trainer",
+  "short_name": "Reaction",
+  "description": "Reaktions- und Bewegungstraining für den Handball",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070d18",
+  "theme_color": "#070d18",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
