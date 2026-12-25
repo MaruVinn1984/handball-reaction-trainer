@@ -67,22 +67,23 @@ body.simple-training #movementPanel{display:none!important}
 @media(max-width:620px){#athleticsPage .ath-week{grid-template-columns:repeat(4,1fr)}#athleticsPage .ath-testgrid{grid-template-columns:1fr 1fr}#athleticsPage .ath-ex{grid-template-columns:76px 1fr}#athleticsPage .ath-visual{height:78px}}
 
 
-/* v0.22: athlete-focused exercise cards and step-by-step movement illustrations */
-.header-actions{display:flex;align-items:center;gap:8px;min-width:0}
-.header-actions .btn{padding:9px 12px;font-size:12px;white-space:nowrap}
-#athleticsPage .ath-ex{display:grid;grid-template-columns:1fr;gap:10px;padding:16px 0;border-top:1px solid #293a52}
-#athleticsPage .ath-ex-main{display:grid;grid-template-columns:1fr;gap:8px}
-#athleticsPage .ath-ex h3{margin:0 0 5px;font-size:18px}
+
+/* v0.23: real sports-photo sequences replace all stick-figure illustrations */
+#athleticsPage .ath-ex{display:grid;grid-template-columns:1fr;gap:12px;padding:18px 0;border-top:1px solid #293a52}
+#athleticsPage .ath-ex-main{display:grid;grid-template-columns:1fr;gap:10px}
+#athleticsPage .ath-ex h3{margin:0 0 5px;font-size:19px}
 #athleticsPage .ath-ex p{margin:5px 0;color:#c5d2e2;font-size:14px;line-height:1.48}
 #athleticsPage .ath-dose{font-size:16px!important;color:#8fc5ff!important;font-weight:850}
-#athleticsPage .ath-sequence{width:100%;display:block;background:#091423;border:1px solid #2c405d;border-radius:14px;padding:8px;box-sizing:border-box}
-#athleticsPage .ath-sequence svg{display:block;width:100%;height:auto}
+#athleticsPage .ath-photo-sequence{margin:0;background:#091423;border:1px solid #38577b;border-radius:14px;padding:7px;overflow:hidden}
+#athleticsPage .ath-photo-sequence img{display:block;width:100%;height:auto;aspect-ratio:1.52;object-fit:cover;border-radius:9px}
+#athleticsPage .ath-photo-sequence figcaption{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px 2px 2px;color:#b9d8fa;font-size:11px;font-weight:750;text-align:center}
+#athleticsPage .ath-photo-sequence figcaption span+span{border-left:1px solid #36506e}
 #athleticsPage .ath-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0}
 #athleticsPage .ath-step{background:#0b1728;border:1px solid #2b3e59;border-radius:10px;padding:9px 8px;min-width:0}
 #athleticsPage .ath-step b{display:block;color:#8fc5ff;font-size:12px;margin-bottom:4px}
 #athleticsPage .ath-step span{display:block;color:#d4deeb;font-size:12px;line-height:1.35}
 #athleticsPage .ath-difference{background:#1b2b42;border-left:3px solid #78b5ff;border-radius:8px;padding:10px 12px;color:#e3edf9;font-size:13px;line-height:1.45;margin:9px 0}
-#athleticsPage .ath-detail-toggle{border:1px solid #49617f;background:#14243a;color:#dceaff;border-radius:9px;padding:9px 12px;font-weight:750;margin:7px 0}
+#athleticsPage .ath-detail-toggle{border:1px solid #49617f;background:#14243a;color:#dceaff;border-radius:9px;padding:10px 12px;font-weight:750;margin:7px 0}
 #athleticsPage details.ath-detail{margin-top:7px}
 #athleticsPage details.ath-detail summary{cursor:pointer;list-style:none}
 #athleticsPage details.ath-detail summary::-webkit-details-marker{display:none}
@@ -95,10 +96,7 @@ body.simple-training #movementPanel{display:none!important}
  .header-actions .btn{font-size:11px;padding:8px 9px}
  .header-actions .version{font-size:11px}
  #athleticsPage .ath-steps{grid-template-columns:1fr}
- #athleticsPage .ath-step{display:grid;grid-template-columns:74px 1fr;gap:6px;align-items:start}
- #athleticsPage .ath-step b{margin:0}
 }
-
 </style>
 
 <meta name="theme-color" content="#070d18">
@@ -108,7 +106,7 @@ body.simple-training #movementPanel{display:none!important}
 </head>
 <body>
 <div class="app">
-<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="header-actions"><button class="btn secondary" id="openAthleticsBtn" type="button">🏃 Athletiktraining</button><button class="btn secondary" id="openInfoBtn" type="button">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.22</div></div></header>
+<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="header-actions"><button class="btn secondary" id="openAthleticsBtn" type="button">🏃 Athletiktraining</button><button class="btn secondary" id="openInfoBtn" type="button">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.23</div></div></header>
 <main id="setup">
 <h1>Reaktion. Bewegung. Handball.</h1><p class="intro">Reaktion, Bewegung und Handballtraining – direkt über iPhone oder iPad.</p>
 <div class="layout"><section>
@@ -349,7 +347,7 @@ body.simple-training #movementPanel{display:none!important}
 <div class="actions"><button class="btn primary" id="pauseBtn">Ⅱ Pause</button><button class="btn secondary" id="nextBtn">Nächstes Signal</button><button class="btn secondary hidden" id="revealDecisionBtn">Mögliche Lösung anzeigen</button><button class="btn danger" id="stopBtn">Beenden</button></div>
 </section>
 <section id="summary" class="hidden"><div class="panel" style="text-align:center;padding:28px"><div style="font-size:48px">🏁</div><h1>Training geschafft!</h1><p>Gute Einheit. Achte auf saubere Bewegungen und ausreichend Erholung.</p><div class="stats"><div class="stat"><b id="sumSignals">0</b><span>Signale</span></div><div class="stat"><b id="sumRounds">0</b><span>Runden</span></div><div class="stat"><b id="sumTime">00:00</b><span>Zeit</span></div></div><button class="btn primary full" id="againBtn">Neue Übung einstellen</button></div></section>
-<div class="footer">Handball Reaction Trainer · v0.22</div></div>
+<div class="footer">Handball Reaction Trainer · v0.23</div></div>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -955,13 +953,39 @@ function exerciseSequence(type,name){
  };
  return configs[type]||configs.ready||{poses:['ready','side','ready'],labels:['Start','Bewegen','Stabilisieren'],arrows:['→','✓'],cue:'Kontrolliert und sauber bewegen.'};
 }
+
 function art(type,name){
- const s=exerciseSequence(type,name);
- const xs=[55,165,275];
- const panels=xs.map((x,i)=>`<rect x="${x-49}" y="4" width="98" height="96" rx="9" fill="#102039" stroke="#304765"/><path d="M${x-39} 83 H${x+39}" stroke="#6e91b8" stroke-width="2"/><g>${athleteFigure(x,s.poses[i])}</g><text x="${x}" y="94" fill="#a9c7e9" font-size="8" text-anchor="middle">${s.labels[i]}</text>`).join('');
- const arrows=`<text x="110" y="46" fill="#78b5ff" font-size="17" font-weight="bold" text-anchor="middle">${s.arrows[0]}</text><text x="220" y="46" fill="#78b5ff" font-size="17" font-weight="bold" text-anchor="middle">${s.arrows[1]}</text>`;
- return `<div class="ath-sequence"><svg viewBox="0 0 330 106" role="img" aria-label="${esc(name)}: drei Phasen der Bewegung">${panels}${arrows}</svg><p class="ath-visual-legend">Bewegungsablauf · Start → Bewegung → Endposition</p></div>`;
+ const photoMap={
+  snap:'snap-down.jpg',
+  jump:'squat-jump.jpg',
+  pogo:'pogo-jumps.jpg',
+  sidejump:'lateral-jump.jpg',
+  broad:'lateral-jump.jpg',
+  onejump:'lateral-jump.jpg',
+  skater:'lateral-jump.jpg',
+  box:'squat-jump.jpg',
+  lunge:'lateral-jump.jpg',
+  bridge:'snap-down.jpg',
+  bird:'snap-down.jpg',
+  band:'lateral-jump.jpg',
+  pull:'snap-down.jpg',
+  rotate:'snap-down.jpg',
+  plank:'snap-down.jpg',
+  balance:'lateral-jump.jpg',
+  calf:'pogo-jumps.jpg',
+  feet:'pogo-jumps.jpg',
+  run:'lateral-jump.jpg',
+  side:'lateral-jump.jpg',
+  back:'lateral-jump.jpg',
+  rope:'pogo-jumps.jpg',
+  warm:'squat-jump.jpg',
+  squat:'squat-jump.jpg',
+  mobility:'snap-down.jpg'
+ };
+ const file=photoMap[type]||'snap-down.jpg';
+ return `<figure class="ath-photo-sequence"><img src="./assets/${file}" alt="${esc(name)} – fotografische Bewegungsfolge mit drei Phasen" loading="lazy"><figcaption><span>1 · Ausgangsposition</span><span>2 · Bewegung</span><span>3 · Endposition</span></figcaption></figure>`;
 }
+
 function makeEx(item,idx,sessionKey){
  const key=sessionKey+'_'+idx,checked=!!db.checks[key],seq=exerciseSequence(item[3],item[0]);
  const difference=seq.diff?`<div class="ath-difference"><strong>Wichtig:</strong> ${esc(seq.diff)}</div>`:'';

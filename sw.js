@@ -1,11 +1,12 @@
-const CACHE_NAME = 'handball-reaction-trainer-v022';
+const CACHE_NAME = 'handball-reaction-trainer-v023';
 const APP_FILES = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon.svg',
   './icon-512.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './assets/snap-down.jpg','./assets/squat-jump.jpg','./assets/pogo-jumps.jpg','./assets/lateral-jump.jpg'
 ];
 
 self.addEventListener('install', event => {
