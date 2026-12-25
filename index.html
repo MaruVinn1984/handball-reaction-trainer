@@ -66,6 +66,39 @@ body.simple-training #movementPanel{display:none!important}
 #athleticsPage .ath-warning{border-left:3px solid #e6b84f;padding:9px 12px;background:#1c2633;border-radius:7px;color:#dce5ef;font-size:13px}
 @media(max-width:620px){#athleticsPage .ath-week{grid-template-columns:repeat(4,1fr)}#athleticsPage .ath-testgrid{grid-template-columns:1fr 1fr}#athleticsPage .ath-ex{grid-template-columns:76px 1fr}#athleticsPage .ath-visual{height:78px}}
 
+
+/* v0.22: athlete-focused exercise cards and step-by-step movement illustrations */
+.header-actions{display:flex;align-items:center;gap:8px;min-width:0}
+.header-actions .btn{padding:9px 12px;font-size:12px;white-space:nowrap}
+#athleticsPage .ath-ex{display:grid;grid-template-columns:1fr;gap:10px;padding:16px 0;border-top:1px solid #293a52}
+#athleticsPage .ath-ex-main{display:grid;grid-template-columns:1fr;gap:8px}
+#athleticsPage .ath-ex h3{margin:0 0 5px;font-size:18px}
+#athleticsPage .ath-ex p{margin:5px 0;color:#c5d2e2;font-size:14px;line-height:1.48}
+#athleticsPage .ath-dose{font-size:16px!important;color:#8fc5ff!important;font-weight:850}
+#athleticsPage .ath-sequence{width:100%;display:block;background:#091423;border:1px solid #2c405d;border-radius:14px;padding:8px;box-sizing:border-box}
+#athleticsPage .ath-sequence svg{display:block;width:100%;height:auto}
+#athleticsPage .ath-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0}
+#athleticsPage .ath-step{background:#0b1728;border:1px solid #2b3e59;border-radius:10px;padding:9px 8px;min-width:0}
+#athleticsPage .ath-step b{display:block;color:#8fc5ff;font-size:12px;margin-bottom:4px}
+#athleticsPage .ath-step span{display:block;color:#d4deeb;font-size:12px;line-height:1.35}
+#athleticsPage .ath-difference{background:#1b2b42;border-left:3px solid #78b5ff;border-radius:8px;padding:10px 12px;color:#e3edf9;font-size:13px;line-height:1.45;margin:9px 0}
+#athleticsPage .ath-detail-toggle{border:1px solid #49617f;background:#14243a;color:#dceaff;border-radius:9px;padding:9px 12px;font-weight:750;margin:7px 0}
+#athleticsPage details.ath-detail{margin-top:7px}
+#athleticsPage details.ath-detail summary{cursor:pointer;list-style:none}
+#athleticsPage details.ath-detail summary::-webkit-details-marker{display:none}
+#athleticsPage .ath-done{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:14px}
+#athleticsPage .ath-done input{width:22px;height:22px;accent-color:#36b879}
+#athleticsPage .ath-visual-legend{font-size:11px;color:#9eb2cc;text-align:center;margin:5px 0 0}
+@media(max-width:620px){
+ header{align-items:flex-start;gap:10px}
+ .header-actions{flex-wrap:wrap;justify-content:flex-end}
+ .header-actions .btn{font-size:11px;padding:8px 9px}
+ .header-actions .version{font-size:11px}
+ #athleticsPage .ath-steps{grid-template-columns:1fr}
+ #athleticsPage .ath-step{display:grid;grid-template-columns:74px 1fr;gap:6px;align-items:start}
+ #athleticsPage .ath-step b{margin:0}
+}
+
 </style>
 
 <meta name="theme-color" content="#070d18">
@@ -75,7 +108,7 @@ body.simple-training #movementPanel{display:none!important}
 </head>
 <body>
 <div class="app">
-<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div style="display:flex;align-items:center;gap:8px"><button class="btn secondary" id="openAthleticsBtn" type="button" style="padding:9px 12px;font-size:12px">🏃 Athletiktraining</button><button class="btn secondary" id="openInfoBtn" type="button" style="padding:9px 12px;font-size:12px">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.21</div></div></header>
+<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="header-actions"><button class="btn secondary" id="openAthleticsBtn" type="button">🏃 Athletiktraining</button><button class="btn secondary" id="openInfoBtn" type="button">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.22</div></div></header>
 <main id="setup">
 <h1>Reaktion. Bewegung. Handball.</h1><p class="intro">Reaktion, Bewegung und Handballtraining – direkt über iPhone oder iPad.</p>
 <div class="layout"><section>
@@ -237,7 +270,7 @@ body.simple-training #movementPanel{display:none!important}
  <div class="panel">
   <h2>Für Eltern und Trainer</h2>
   <p>Die Anwendung ist als einfache Trainingshilfe gedacht. Sie speichert keine Spielerprofile und übermittelt keine Trainingsdaten. Das iPad oder Smartphone dient lediglich als Bildschirm für die wechselnden Trainingssignale.</p>
-  <p class="hint">Version 0.21 · Die Anwendung wird nach dem ersten Online-Aufruf lokal zwischengespeichert und kann anschließend offline starten. Informationen beziehen sich auf den enthaltenen Anwendungscode.</p>
+  <p class="hint">Version 0.22 · Die Anwendung wird nach dem ersten Online-Aufruf lokal zwischengespeichert und kann anschließend offline starten. Informationen beziehen sich auf den enthaltenen Anwendungscode.</p>
  </div>
 </section>
 
@@ -251,6 +284,7 @@ body.simple-training #movementPanel{display:none!important}
   <h1>Athletiktraining</h1>
   <p class="intro">Progressiver 8-Wochen-Heimtrainingsplan · 2 Einheiten pro Woche · ca. 25–30 Minuten</p>
   <p class="hint">Training A – Power & Strength · Training B – Speed & Reaction</p>
+  <div class="ath-difference"><strong>Snap Down oder Squat Jump?</strong><br>Snap Down: schnell in die Athletik-Grundstellung sinken – die Füße bleiben am Boden. Squat Jump: aus der Kniebeuge abspringen, kurz fliegen und kontrolliert landen. Die Bewegungsbilder zeigen jeweils Start, Bewegung und Ende.</div>
  </div>
  <div class="ath-card">
   <strong>Trainingswoche auswählen</strong>
@@ -315,7 +349,7 @@ body.simple-training #movementPanel{display:none!important}
 <div class="actions"><button class="btn primary" id="pauseBtn">Ⅱ Pause</button><button class="btn secondary" id="nextBtn">Nächstes Signal</button><button class="btn secondary hidden" id="revealDecisionBtn">Mögliche Lösung anzeigen</button><button class="btn danger" id="stopBtn">Beenden</button></div>
 </section>
 <section id="summary" class="hidden"><div class="panel" style="text-align:center;padding:28px"><div style="font-size:48px">🏁</div><h1>Training geschafft!</h1><p>Gute Einheit. Achte auf saubere Bewegungen und ausreichend Erholung.</p><div class="stats"><div class="stat"><b id="sumSignals">0</b><span>Signale</span></div><div class="stat"><b id="sumRounds">0</b><span>Runden</span></div><div class="stat"><b id="sumTime">00:00</b><span>Zeit</span></div></div><button class="btn primary full" id="againBtn">Neue Übung einstellen</button></div></section>
-<div class="footer">Handball Reaction Trainer · v0.21</div></div>
+<div class="footer">Handball Reaction Trainer · v0.22</div></div>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -872,41 +906,68 @@ let db={checks:{},history:[],tests:{}},week=1,kind='A',testWeek=1;
 try{const saved=JSON.parse(localStorage.getItem(STORE)||'null');if(saved&&typeof saved==='object')db={...db,...saved}}catch(e){}
 function save(){try{localStorage.setItem(STORE,JSON.stringify(db));$('athSaveStatus').textContent='Fortschritt lokal auf diesem Gerät gespeichert.'}catch(e){$('athSaveStatus').textContent='Speichern nicht möglich – bitte Browser-Speicher prüfen.'}}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function art(type){
- const base=`<svg viewBox="0 0 100 82" role="img" aria-label="Schematische Übungsillustration"><circle cx="50" cy="12" r="7" fill="#f3c58a"/><path d="M50 20 L50 46" stroke="#e8f1ff" stroke-width="7" stroke-linecap="round"/>`;
+
+function athleteFigure(cx, pose, scale=1){
  const poses={
-  warm:`<path d="M50 27 L29 17 M50 27 L71 17 M50 46 L31 69 M50 46 L69 69" stroke="#e8f1ff" stroke-width="6" stroke-linecap="round"/>`,
-  rope:`<path d="M50 27 L32 44 L42 47 M50 27 L68 44 L58 47 M50 46 L40 67 M50 46 L60 67" stroke="#e8f1ff" stroke-width="6" stroke-linecap="round"/><path d="M23 20 Q5 42 23 68 M77 20 Q95 42 77 68" fill="none" stroke="#78b5ff" stroke-width="2"/>`,
-  run:`<path d="M50 27 L30 39 L19 30 M50 27 L69 34 L80 23 M50 46 L30 61 L18 57 M50 46 L68 58 L81 52" stroke="#e8f1ff" stroke-width="6" stroke-linecap="round"/>`,
-  side:`<path d="M50 27 L29 38 L18 33 M50 27 L69 37 L82 30 M50 46 L31 65 L18 65 M50 46 L70 62 L84 62" stroke="#e8f1ff" stroke-width="6" stroke-linecap="round"/><path d="M8 75 H92 M14 70 L8 75 L14 80 M86 70 L92 75 L86 80" fill="none" stroke="#78b5ff" stroke-width="2"/>`,
-  back:`<path d="M50 27 L30 36 L20 30 M50 27 L68 36 L80 30 M50 46 L32 63 L20 60 M50 46 L67 63 L80 60" stroke="#e8f1ff" stroke-width="6" stroke-linecap="round"/>`,
-  mobility:`<path d="M50 27 L29 37 L19 25 M50 27 L70 37 L81 25 M50 46 L36 66 M50 46 L65 66" stroke="#e8f1ff" stroke-width="6" stroke-linecap="round"/><path d="M12 14 Q24 3 35 14 M65 14 Q76 3 88 14" fill="none" stroke="#78b5ff" stroke-width="2"/>`,
-  squat:`<path d="M50 27 L34 42 L20 38 M50 27 L66 42 L80 38 M50 46 L36 55 L28 68 M50 46 L65 55 L73 68" stroke="#e8f1ff" stroke-width="6" stroke-linecap="round"/>`,
-  snap:`<path d="M50 27 L35 38 L22 34 M50 27 L65 38 L78 34 M50 46 L38 57 L30 69 M50 46 L62 57 L70 69" stroke="#e8f1ff" stroke-width="6" stroke-linecap="round"/><path d="M15 10 L15 24 M10 19 L15 24 L20 19" fill="none" stroke="#78b5ff" stroke-width="2"/>`,
-  jump:`<path d="M50 27 L32 15 L19 8 M50 27 L68 15 L81 8 M50 46 L36 58 L28 70 M50 46 L64 58 L72 70" stroke="#e8f1ff" stroke-width="6" stroke-linecap="round"/><path d="M12 75 H88" stroke="#78b5ff" stroke-width="2"/>`,
-  pogo:`<path d="M50 27 L34 38 L23 33 M50 27 L66 38 L77 33 M50 46 L39 62 L36 70 M50 46 L61 62 L64 70" stroke="#e8f1ff" stroke-width="6" stroke-linecap="round"/><path d="M18 76 Q50 68 82 76" fill="none" stroke="#78b5ff" stroke-width="2"/>`,
-  sidejump:`<path d="M50 27 L30 17 L20 20 M50 27 L69 17 L80 20 M50 46 L31 57 L18 55 M50 46 L68 60 L83 55" stroke="#e8f1ff" stroke-width="6" stroke-linecap="round"/><path d="M8 75 H92" stroke="#78b5ff" stroke-width="2"/>`,
-  broad:`<path d="M50 27 L31 15 L20 19 M50 27 L69 15 L80 19 M50 46 L34 59 L20 62 M50 46 L68 59 L83 62" stroke="#e8f1ff" stroke-width="6" stroke-linecap="round"/><path d="M8 75 H92" stroke="#78b5ff" stroke-width="2"/>`,
-  onejump:`<path d="M50 27 L31 17 L21 21 M50 27 L69 17 L80 21 M50 46 L39 61 L28 69 M50 46 L70 55 L82 52" stroke="#e8f1ff" stroke-width="6" stroke-linecap="round"/>`,
-  skater:`<path d="M50 27 L31 17 L21 22 M50 27 L69 17 L80 22 M50 46 L29 57 L16 64 M50 46 L69 60 L85 65" stroke="#e8f1ff" stroke-width="6" stroke-linecap="round"/>`,
-  box:`<rect x="17" y="56" width="66" height="17" rx="2" fill="#347cf6"/><path d="M50 27 L32 16 L20 20 M50 27 L68 16 L80 20 M50 46 L42 55 L37 56 M50 46 L60 54 L67 56" stroke="#e8f1ff" stroke-width="6" stroke-linecap="round"/>`,
-  lunge:`<path d="M50 27 L32 38 L20 31 M50 27 L68 38 L80 31 M50 46 L30 56 L18 69 M50 46 L67 57 L79 69" stroke="#e8f1ff" stroke-width="6" stroke-linecap="round"/>`,
-  bridge:`<path d="M18 65 L38 55 L56 57 L78 66 M38 55 L45 40 L57 42" stroke="#e8f1ff" stroke-width="7" stroke-linecap="round"/><path d="M12 73 H88" stroke="#78b5ff" stroke-width="2"/>`,
-  bird:`<path d="M27 50 L71 50 M36 50 L25 68 M64 50 L77 34 M38 50 L25 34 M61 50 L76 67" stroke="#e8f1ff" stroke-width="6" stroke-linecap="round"/>`,
-  band:`<path d="M50 27 L28 38 L18 29 M50 27 L72 38 L82 29 M50 46 L37 64 L29 70 M50 46 L63 64 L71 70" stroke="#e8f1ff" stroke-width="6" stroke-linecap="round"/><path d="M15 31 Q50 6 85 31" fill="none" stroke="#78b5ff" stroke-width="3"/>`,
-  pull:`<path d="M50 27 L25 36 L13 35 M50 27 L75 36 L87 35 M50 27 L50 49 L38 68 M50 49 L62 68" stroke="#e8f1ff" stroke-width="6" stroke-linecap="round"/><path d="M13 35 H87" stroke="#78b5ff" stroke-width="2"/>`,
-  rotate:`<path d="M50 27 L34 43 L29 62 M50 27 L66 43 L71 62 M50 27 L50 49 L40 69 M50 49 L60 69" stroke="#e8f1ff" stroke-width="6" stroke-linecap="round"/><path d="M27 38 Q12 48 25 59 M73 38 Q88 48 75 59" fill="none" stroke="#78b5ff" stroke-width="2"/>`,
-  feet:`<path d="M23 60 L36 44 L49 60 L62 44 L76 60" fill="none" stroke="#78b5ff" stroke-width="4"/><circle cx="23" cy="60" r="4" fill="#e8f1ff"/><circle cx="49" cy="60" r="4" fill="#e8f1ff"/><circle cx="76" cy="60" r="4" fill="#e8f1ff"/>`,
-  balance:`<path d="M50 27 L50 47 L34 60 L50 60 L68 60" stroke="#e8f1ff" stroke-width="6" stroke-linecap="round"/><path d="M50 47 L50 70" stroke="#e8f1ff" stroke-width="6" stroke-linecap="round"/>`,
-  plank:`<path d="M18 55 L80 55 M29 55 L22 70 M70 55 L80 70 M40 55 L50 43" stroke="#e8f1ff" stroke-width="7" stroke-linecap="round"/>`,
-  calf:`<path d="M50 27 L50 49 L42 68 M50 49 L68 65" stroke="#e8f1ff" stroke-width="7" stroke-linecap="round"/>`
+  tall:{head:[cx,17],body:[cx,27,cx,51],arms:[[cx,31,cx-17,7],[cx,31,cx+17,7]],legs:[[cx,51,cx-13,75],[cx,51,cx+13,75]]},
+  ready:{head:[cx,29],body:[cx,39,cx,56],arms:[[cx,42,cx-17,48],[cx,42,cx+17,48]],legs:[[cx,56,cx-16,73],[cx,56,cx+16,73]]},
+  crouch:{head:[cx,31],body:[cx,40,cx,52],arms:[[cx,42,cx-17,49],[cx,42,cx+17,49]],legs:[[cx,52,cx-16,66],[cx,52,cx+16,66]]},
+  air:{head:[cx,11],body:[cx,21,cx,43],arms:[[cx,25,cx-21,8],[cx,25,cx+21,8]],legs:[[cx,43,cx-17,58],[cx,43,cx+17,58]]},
+  land:{head:[cx,26],body:[cx,36,cx,51],arms:[[cx,38,cx-19,30],[cx,38,cx+19,30]],legs:[[cx,51,cx-15,68],[cx,51,cx+15,68]]},
+  lunge:{head:[cx,20],body:[cx,30,cx,48],arms:[[cx,33,cx-18,39],[cx,33,cx+18,39]],legs:[[cx,48,cx-23,70],[cx,48,cx+22,64]]},
+  bridge:{head:[cx-20,49],body:[cx-9,47,cx+13,42],arms:[[cx-9,47,cx-17,64],[cx-9,47,cx-2,64]],legs:[[cx+13,42,cx+25,55],[cx+13,42,cx+32,58]]},
+  bird:{head:[cx-23,38],body:[cx-12,44,cx+17,44],arms:[[cx-12,44,cx-31,27],[cx-12,44,cx+6,25]],legs:[[cx+17,44,cx+35,26],[cx+17,44,cx+30,61]]},
+  side:{head:[cx,22],body:[cx,32,cx,52],arms:[[cx,35,cx-19,44],[cx,35,cx+19,44]],legs:[[cx,52,cx-22,69],[cx,52,cx+19,69]]},
+  plank:{head:[cx-27,38],body:[cx-16,42,cx+23,42],arms:[[cx-16,42,cx-26,58],[cx-16,42,cx-8,58]],legs:[[cx+23,42,cx+38,54],[cx+23,42,cx+40,54]]},
+  balance:{head:[cx,18],body:[cx,28,cx,49],arms:[[cx,32,cx-18,25],[cx,32,cx+18,25]],legs:[[cx,49,cx-7,73],[cx,49,cx+22,61]]}
  };
- return `<div class="ath-visual">${base}${poses[type]||poses.run}</svg></div>`;
+ const p=poses[pose]||poses.ready;
+ const line=(a)=>`<path d="M${a[0]} ${a[1]} L${a[2]} ${a[3]}" stroke="#eaf2ff" stroke-width="6" stroke-linecap="round" fill="none"/>`;
+ return `<circle cx="${p.head[0]}" cy="${p.head[1]}" r="6.5" fill="#f3c58a"/>${line(p.body)}${p.arms.map(line).join('')}${p.legs.map(line).join('')}`;
+}
+function exerciseSequence(type,name){
+ const configs={
+  snap:{poses:['tall','ready','ready'],labels:['Aufrecht','Schnell absenken','2 Sek. halten'],arrows:['↓','✓'],cue:'Kein Sprung: Beide Füße bleiben die ganze Zeit am Boden.',diff:'Snap Down = schnelles Absenken und Stabilisieren. Es gibt keinen Absprung und keine Flugphase.'},
+  jump:{poses:['crouch','air','land'],labels:['Leicht beugen','Beidbeinig abspringen','Leise landen'],arrows:['↑','↓'],cue:'Nach der Landung zwei Sekunden ruhig stehen bleiben.',diff:'Squat Jump = echter Sprung mit Flugphase. Beim Snap Down sinkst du nur schnell in die Grundstellung – ohne abzuheben.'},
+  pogo:{poses:['ready','air','land'],labels:['Aufrecht starten','Kleine Sprünge','Rhythmisch landen'],arrows:['↕','↕'],cue:'Die Bewegung kommt überwiegend aus den Sprunggelenken; die Knie bleiben nur leicht gebeugt.'},
+  broad:{poses:['crouch','air','land'],labels:['Arme zurück','Nach vorn springen','Beidbeinig landen'],arrows:['↗','↓'],cue:'Arme aktiv nach vorn führen und die Landung stabil halten.'},
+  sidejump:{poses:['ready','air','balance'],labels:['Seitlich bereit','Seitlich springen','Landung halten'],arrows:['→','✓'],cue:'Zwei Sekunden stabilisieren, bevor die nächste Wiederholung beginnt.'},
+  skater:{poses:['balance','air','balance'],labels:['Einbeinstand','Seitlich wechseln','Auf einem Bein landen'],arrows:['→','✓'],cue:'Hüfte und Knie kontrollieren; nur so weit springen, wie die Landung sicher bleibt.'},
+  onejump:{poses:['balance','air','balance'],labels:['Einbeinig bereit','Nach vorn springen','Einbeinig halten'],arrows:['↗','✓'],cue:'Nur bei sicherer Balance; weich landen und kurz stabilisieren.'},
+  box:{poses:['crouch','air','land'],labels:['Vor der Box','Beidbeinig hoch','Oben stabil landen'],arrows:['↑','✓'],cue:'Nur niedrige, stabile Sprungbox. Kontrolliert heruntersteigen – niemals herunterspringen.'},
+  lunge:{poses:['ready','lunge','ready'],labels:['Aufrecht stehen','Fuß zurücksetzen','Zurück aufrichten'],arrows:['↙','↑'],cue:'Vorderes Knie zeigt in Richtung Fußspitze; Oberkörper bleibt aufrecht.'},
+  bridge:{poses:['ready','bridge','bridge'],labels:['Rückenlage','Becken anheben','Oben anspannen'],arrows:['↑','✓'],cue:'Gesäß anspannen und nicht ins Hohlkreuz ausweichen.'},
+  bird:{poses:['ready','bird','bird'],labels:['Vierfüßlerstand','Arm & Bein strecken','Becken ruhig halten'],arrows:['↗','✓'],cue:'Gegenüberliegenden Arm und das Bein strecken; nicht zur Seite kippen.'},
+  band:{poses:['ready','side','side'],labels:['Band leicht spannen','Seitlich gehen','Kontrolliert schließen'],arrows:['⇢','⇠'],cue:'Knie leicht beugen, Füße parallel halten und das Band unter Spannung lassen.'},
+  pull:{poses:['ready','side','side'],labels:['Band vor Brust','Auseinanderziehen','Langsam zurück'],arrows:['←  →','↔'],cue:'Schultern tief halten; leichter Widerstand.'},
+  rotate:{poses:['ready','side','ready'],labels:['Oberarm am Körper','Unterarm nach außen','Langsam zurück'],arrows:['↗','↙'],cue:'Ellbogen bleibt am Körper. Nur schmerzfreie Bewegung mit leichtem Band.'},
+  plank:{poses:['ready','plank','plank'],labels:['Seitlich abstützen','Körper gerade','Ruhig halten'],arrows:['→','✓'],cue:'Körper in einer Linie halten und ruhig weiteratmen.'},
+  balance:{poses:['ready','balance','balance'],labels:['Beide Füße','Ein Bein heben','Stabil bleiben'],arrows:['↑','✓'],cue:'Blick auf einen festen Punkt richten; bei deutlichem Ausgleich abbrechen.'},
+  calf:{poses:['ready','balance','balance'],labels:['Fuß flach','Ferse anheben','Langsam senken'],arrows:['↑','↓'],cue:'Über den Fußballen anheben und kontrolliert absenken.'},
+  feet:{poses:['ready','side','side'],labels:['Startposition','Kurze Kontakte','Rhythmus halten'],arrows:['⇢','⇢'],cue:'Präzision vor Geschwindigkeit; Füße kontrolliert setzen.'},
+  run:{poses:['ready','air','land'],labels:['Startbereit','Aktiv anlaufen','Kontrolliert stoppen'],arrows:['→','■'],cue:'Kurz beschleunigen und vor der Markierung kontrolliert abbremsen.'},
+  side:{poses:['ready','side','ready'],labels:['Grundstellung','Seitlich verschieben','Stabil stoppen'],arrows:['⇢','✓'],cue:'Füße nicht kreuzen; nach dem Richtungswechsel stabil zum Stillstand kommen.'},
+  back:{poses:['ready','side','ready'],labels:['Blick nach vorn','Rückwärts bewegen','Kontrolliert stoppen'],arrows:['⇠','✓'],cue:'Kleine Schritte und auf freie Fläche achten.'},
+  rope:{poses:['ready','air','land'],labels:['Aufrecht starten','Klein abspringen','Leise landen'],arrows:['↕','↕'],cue:'Locker und rhythmisch springen; kleine Sprünge.'},
+  warm:{poses:['ready','air','land'],labels:['Aufrecht stehen','Arme & Beine öffnen','Wieder schließen'],arrows:['↗','↙'],cue:'Locker und rhythmisch bewegen.'},
+  squat:{poses:['ready','crouch','ready'],labels:['Aufrecht stehen','Hüfte absenken','Wieder aufrichten'],arrows:['↓','↑'],cue:'Knie zeigen in Richtung Fußspitzen.'},
+  mobility:{poses:['ready','side','ready'],labels:['Aufrecht stehen','Gelenk mobilisieren','Kontrolliert lösen'],arrows:['↻','✓'],cue:'In einem angenehmen, schmerzfreien Bewegungsumfang bleiben.'}
+ };
+ return configs[type]||configs.ready||{poses:['ready','side','ready'],labels:['Start','Bewegen','Stabilisieren'],arrows:['→','✓'],cue:'Kontrolliert und sauber bewegen.'};
+}
+function art(type,name){
+ const s=exerciseSequence(type,name);
+ const xs=[55,165,275];
+ const panels=xs.map((x,i)=>`<rect x="${x-49}" y="4" width="98" height="96" rx="9" fill="#102039" stroke="#304765"/><path d="M${x-39} 83 H${x+39}" stroke="#6e91b8" stroke-width="2"/><g>${athleteFigure(x,s.poses[i])}</g><text x="${x}" y="94" fill="#a9c7e9" font-size="8" text-anchor="middle">${s.labels[i]}</text>`).join('');
+ const arrows=`<text x="110" y="46" fill="#78b5ff" font-size="17" font-weight="bold" text-anchor="middle">${s.arrows[0]}</text><text x="220" y="46" fill="#78b5ff" font-size="17" font-weight="bold" text-anchor="middle">${s.arrows[1]}</text>`;
+ return `<div class="ath-sequence"><svg viewBox="0 0 330 106" role="img" aria-label="${esc(name)}: drei Phasen der Bewegung">${panels}${arrows}</svg><p class="ath-visual-legend">Bewegungsablauf · Start → Bewegung → Endposition</p></div>`;
 }
 function makeEx(item,idx,sessionKey){
- const key=sessionKey+'_'+idx,checked=!!db.checks[key];
- return `<div class="ath-ex">${art(item[3])}<div><h3>${esc(item[0])}</h3><p class="ath-dose">${esc(item[1])}</p><p>${esc(item[2])}</p><label class="ath-done"><input type="checkbox" data-ath-check="${esc(key)}" ${checked?'checked':''}> Übung erledigt</label></div></div>`;
+ const key=sessionKey+'_'+idx,checked=!!db.checks[key],seq=exerciseSequence(item[3],item[0]);
+ const difference=seq.diff?`<div class="ath-difference"><strong>Wichtig:</strong> ${esc(seq.diff)}</div>`:'';
+ return `<article class="ath-ex"><div class="ath-ex-main"><div><h3>${esc(item[0])}</h3><p class="ath-dose">${esc(item[1])}</p><p>${esc(item[2])}</p></div>${art(item[3],item[0])}</div><details class="ath-detail"><summary class="ath-detail-toggle">Bewegung Schritt für Schritt ansehen ▾</summary><div class="ath-steps"><div class="ath-step"><b>1 · Start</b><span>${esc(seq.labels[0])}</span></div><div class="ath-step"><b>2 · Bewegung</b><span>${esc(seq.labels[1])}</span></div><div class="ath-step"><b>3 · Ende</b><span>${esc(seq.labels[2])}</span></div></div><div class="ath-difference">${esc(seq.cue)}</div>${difference}</details><label class="ath-done"><input type="checkbox" data-ath-check="${esc(key)}" ${checked?'checked':''}> Übung erledigt</label></article>`;
 }
+
 function plan(){
  const wk=weeks[week-1],items=[];
  if(kind==='A'){

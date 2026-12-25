@@ -1,4 +1,4 @@
-const CACHE_NAME = 'handball-reaction-trainer-v021';
+const CACHE_NAME = 'handball-reaction-trainer-v022';
 const APP_FILES = [
   './',
   './index.html',
