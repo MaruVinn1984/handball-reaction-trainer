@@ -140,7 +140,7 @@ body.simple-training #movementPanel{display:none!important}
 #athleticsPage .ath-detail{margin-top:10px!important}
 #athleticsPage .ath-detail-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;margin:0;border-color:#41678e;background:#112945;color:#d8eaff;padding:10px 12px}
 #athleticsPage .ath-detail-toggle:after{content:'＋';color:#8fcaff;font-size:18px}
-#athleticsPage details[open] .ath-detail-toggle:after{content:'−'}
+#athleticsPage details.ath-detail[open] > .ath-detail-toggle:after{content:'−'}
 #athleticsPage .ath-steps{grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0}
 #athleticsPage .ath-step{background:#0b1b2e;border-color:#395878}
 #athleticsPage .ath-difference{margin:8px 0 0;background:#132b45;border-left-color:#61c7ff}
@@ -250,7 +250,7 @@ body.simple-training #movementPanel{display:none!important}
 #athleticsPage .ath-profile-card .btn{white-space:nowrap}
 #athleticsPage .ath-profile-card .ath-muted{font-size:13px}
 \n
-/* v0.34 – persistent main register between reaction and athletic training */
+/* v0.35 – persistent main register between reaction and athletic training */
 .main-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 22px;padding:7px;background:#101b2d;border:1px solid #304a69;border-radius:17px}
 .main-tab{display:flex;align-items:center;justify-content:center;gap:12px;min-height:70px;padding:12px 14px;border:2px solid #3b5677;border-radius:13px;background:#1a2a41;color:#dceaff;text-align:left;cursor:pointer}
 .main-tab strong{display:block;font-size:clamp(15px,2.4vw,19px);line-height:1.2}
@@ -280,7 +280,7 @@ body.simple-training #movementPanel{display:none!important}
 }
 
 
-/* v0.34 – clear visual chapter markers while scrolling through a session */
+/* v0.35 – clear visual chapter markers while scrolling through a session */
 .ath-section-title{
  display:flex;align-items:center;gap:13px;
  margin:34px 0 16px!important;padding:14px 16px!important;
@@ -311,7 +311,7 @@ body.simple-training #movementPanel{display:none!important}
 }
 
 
-/* v0.34 – collapsible training chapters and per-exercise media/details */
+/* v0.35 – collapsible training chapters and per-exercise media/details */
 .ath-section-group{margin:30px 0 34px;border-radius:17px}
 .ath-section-group>.ath-section-title{
  list-style:none;display:flex;align-items:center;gap:13px;
@@ -362,7 +362,7 @@ body.simple-training #movementPanel{display:none!important}
 </head>
 <body>
 <div class="app">
-<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="header-actions"><button class="btn secondary info-top" id="openInfoBtn" type="button">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.34</div></div></header>
+<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="header-actions"><button class="btn secondary info-top" id="openInfoBtn" type="button">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.35</div></div></header>
 <nav class="main-tabs" aria-label="Trainingsbereich">
  <button class="main-tab active" id="openReactionBtn" type="button" aria-current="page"><span class="tab-icon">⚡</span><span><strong>Reaktion & Bewegung</strong><small>Reaktionstraining</small></span></button>
  <button class="main-tab" id="openAthleticsBtn" type="button"><span class="tab-icon">🏃</span><span><strong>Athletiktraining</strong><small>Kraft · Sprung · Stabilität</small></span></button>
@@ -463,7 +463,7 @@ body.simple-training #movementPanel{display:none!important}
   <p>Der Reaction Trainer wird über eine GitHub-Pages-Adresse bereitgestellt. Für die Offline-Funktion reicht es ab Version 0.27 nicht mehr, nur die HTML-Datei hochzuladen: Die zusätzlichen Dateien müssen ebenfalls im selben Projektordner liegen wie die Startdatei.</p>
   <div class="instructions">
    <strong>Einmalige Einrichtung bzw. Aktualisierung auf Version 0.27</strong>
-   <p>1. Das ZIP-Paket v0.34 entpacken.</p>
+   <p>1. Das ZIP-Paket v0.35 entpacken.</p>
    <p>2. Alle enthaltenen Dateien in den Hauptordner des GitHub-Projekts „handball-reaction-trainer“ hochladen.</p>
    <p>3. Die Datei <strong>index.html</strong> ersetzt die bisherige Startdatei. Die Dateien <strong>sw.js</strong>, <strong>manifest.webmanifest</strong>, <strong>icon.svg</strong>, <strong>icon-512.png</strong> und <strong>apple-touch-icon.png</strong> müssen daneben im selben Ordner liegen.</p>
    <p>4. Danach bleibt der bisherige GitHub-Pages-Link unverändert. Beim nächsten Aufruf wird die neue Version geladen.</p>
@@ -621,7 +621,7 @@ body.simple-training #movementPanel{display:none!important}
 <div class="actions"><button class="btn primary" id="pauseBtn">Ⅱ Pause</button><button class="btn secondary" id="nextBtn">Nächstes Signal</button><button class="btn secondary hidden" id="revealDecisionBtn">Mögliche Lösung anzeigen</button><button class="btn danger" id="stopBtn">Beenden</button></div>
 </section>
 <section id="summary" class="hidden"><div class="panel" style="text-align:center;padding:28px"><div style="font-size:48px">🏁</div><h1>Training geschafft!</h1><p>Gute Einheit. Achte auf saubere Bewegungen und ausreichend Erholung.</p><div class="stats"><div class="stat"><b id="sumSignals">0</b><span>Signale</span></div><div class="stat"><b id="sumRounds">0</b><span>Runden</span></div><div class="stat"><b id="sumTime">00:00</b><span>Zeit</span></div></div><button class="btn primary full" id="againBtn">Neue Übung einstellen</button></div></section>
-<div class="footer">Handball Reaction Trainer · v0.34</div></div>
+<div class="footer">Handball Reaction Trainer · v0.35</div></div>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
