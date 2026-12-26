@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a1020">
-<title>Handball Reaction Trainer · 0.34</title>
+<title>Handball Reaction Trainer · 0.36</title>
 <style>
 :root{--bg:#0a1020;--panel:#151f32;--panel2:#1d2b43;--line:#30435f;--muted:#a9b8ce;--white:#f7f9fd;--accent:#78b5ff}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}button,input,select{font:inherit}.app{max-width:1100px;margin:auto;padding:16px 0 32px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.brand{font-weight:950;letter-spacing:.08em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.2em;margin-top:3px}.version{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:7px 10px}
@@ -250,7 +250,7 @@ body.simple-training #movementPanel{display:none!important}
 #athleticsPage .ath-profile-card .btn{white-space:nowrap}
 #athleticsPage .ath-profile-card .ath-muted{font-size:13px}
 \n
-/* v0.35 – persistent main register between reaction and athletic training */
+/* v0.36 – persistent main register between reaction and athletic training */
 .main-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 22px;padding:7px;background:#101b2d;border:1px solid #304a69;border-radius:17px}
 .main-tab{display:flex;align-items:center;justify-content:center;gap:12px;min-height:70px;padding:12px 14px;border:2px solid #3b5677;border-radius:13px;background:#1a2a41;color:#dceaff;text-align:left;cursor:pointer}
 .main-tab strong{display:block;font-size:clamp(15px,2.4vw,19px);line-height:1.2}
@@ -280,7 +280,7 @@ body.simple-training #movementPanel{display:none!important}
 }
 
 
-/* v0.35 – clear visual chapter markers while scrolling through a session */
+/* v0.36 – clear visual chapter markers while scrolling through a session */
 .ath-section-title{
  display:flex;align-items:center;gap:13px;
  margin:34px 0 16px!important;padding:14px 16px!important;
@@ -311,7 +311,7 @@ body.simple-training #movementPanel{display:none!important}
 }
 
 
-/* v0.35 – collapsible training chapters and per-exercise media/details */
+/* v0.36 – collapsible training chapters and per-exercise media/details */
 .ath-section-group{margin:30px 0 34px;border-radius:17px}
 .ath-section-group>.ath-section-title{
  list-style:none;display:flex;align-items:center;gap:13px;
@@ -353,6 +353,32 @@ body.simple-training #movementPanel{display:none!important}
  .ath-ex-more-hint{font-size:10px}
 }
 
+
+/* v0.36 – personal training progress dashboard */
+#athleticsPage .ath-dashboard{background:linear-gradient(145deg,#173454,#0d1b2d 78%);border:1px solid #4779a8;border-radius:18px;padding:17px;margin:12px 0}
+#athleticsPage .ath-dashboard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+#athleticsPage .ath-dashboard h2{margin:0 0 4px;font-size:21px}
+#athleticsPage .ath-current-week{font-size:27px;font-weight:950;color:#8fc5ff;line-height:1.15;margin:8px 0}
+#athleticsPage .ath-cycle-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:13px 0}
+#athleticsPage .ath-week-segment{background:#26364b;border:1px solid #405875;border-radius:9px;padding:8px 5px;text-align:center}
+#athleticsPage .ath-week-segment.active{border-color:#8fc5ff;background:#1b4773}
+#athleticsPage .ath-week-segment.done{background:#174b3b;border-color:#39b982}
+#athleticsPage .ath-week-segment b{display:block;font-size:13px}
+#athleticsPage .ath-week-segment span{font-size:10px;color:#c3d3e6}
+#athleticsPage .ath-dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+#athleticsPage .ath-dash-tile{background:#0b192a;border:1px solid #355372;border-radius:12px;padding:12px;min-width:0}
+#athleticsPage .ath-dash-label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#9eb8d4;font-weight:850}
+#athleticsPage .ath-dash-main{font-weight:900;font-size:16px;margin:5px 0;color:#f5f8ff}
+#athleticsPage .ath-dash-sub{font-size:12px;line-height:1.4;color:#b5c6db}
+#athleticsPage .ath-dash-action{width:100%;margin-top:11px}
+#athleticsPage .ath-session-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+#athleticsPage .ath-session-chip{border-radius:8px;padding:7px 4px;text-align:center;font-size:11px;font-weight:800;background:#17283e;border:1px solid #3c526e;color:#b8c9dd}
+#athleticsPage .ath-session-chip.done{background:#174b3b;border-color:#39b982;color:#e5fff3}
+#athleticsPage .ath-session-chip.next{background:#1b4773;border:2px solid #8fc5ff;color:white}
+@media(max-width:520px){#athleticsPage .ath-dash-grid{grid-template-columns:1fr}#athleticsPage .ath-current-week{font-size:24px}}
+
+#athleticsPage .ath-badge{display:inline-block;border:1px solid #527da8;background:#102842;color:#bfe0ff;border-radius:30px;padding:6px 10px;font-size:11px;font-weight:850}
+
 </style>
 
 <meta name="theme-color" content="#070d18">
@@ -362,7 +388,7 @@ body.simple-training #movementPanel{display:none!important}
 </head>
 <body>
 <div class="app">
-<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="header-actions"><button class="btn secondary info-top" id="openInfoBtn" type="button">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.35</div></div></header>
+<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="header-actions"><button class="btn secondary info-top" id="openInfoBtn" type="button">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.36</div></div></header>
 <nav class="main-tabs" aria-label="Trainingsbereich">
  <button class="main-tab active" id="openReactionBtn" type="button" aria-current="page"><span class="tab-icon">⚡</span><span><strong>Reaktion & Bewegung</strong><small>Reaktionstraining</small></span></button>
  <button class="main-tab" id="openAthleticsBtn" type="button"><span class="tab-icon">🏃</span><span><strong>Athletiktraining</strong><small>Kraft · Sprung · Stabilität</small></span></button>
@@ -463,7 +489,7 @@ body.simple-training #movementPanel{display:none!important}
   <p>Der Reaction Trainer wird über eine GitHub-Pages-Adresse bereitgestellt. Für die Offline-Funktion reicht es ab Version 0.27 nicht mehr, nur die HTML-Datei hochzuladen: Die zusätzlichen Dateien müssen ebenfalls im selben Projektordner liegen wie die Startdatei.</p>
   <div class="instructions">
    <strong>Einmalige Einrichtung bzw. Aktualisierung auf Version 0.27</strong>
-   <p>1. Das ZIP-Paket v0.35 entpacken.</p>
+   <p>1. Das ZIP-Paket v0.36 entpacken.</p>
    <p>2. Alle enthaltenen Dateien in den Hauptordner des GitHub-Projekts „handball-reaction-trainer“ hochladen.</p>
    <p>3. Die Datei <strong>index.html</strong> ersetzt die bisherige Startdatei. Die Dateien <strong>sw.js</strong>, <strong>manifest.webmanifest</strong>, <strong>icon.svg</strong>, <strong>icon-512.png</strong> und <strong>apple-touch-icon.png</strong> müssen daneben im selben Ordner liegen.</p>
    <p>4. Danach bleibt der bisherige GitHub-Pages-Link unverändert. Beim nächsten Aufruf wird die neue Version geladen.</p>
@@ -528,7 +554,7 @@ body.simple-training #movementPanel{display:none!important}
  <div class="panel">
   <h2>Für Eltern und Trainer</h2>
   <p>Die Anwendung ist als einfache Trainingshilfe gedacht. Spielerprofile und Trainingsfortschritte werden ausschließlich lokal im Browser gespeichert und nicht an einen Server übermittelt. Das iPad oder Smartphone dient lediglich als Bildschirm für die wechselnden Trainingssignale.</p>
-  <p class="hint">Version 0.32 · Die Anwendung wird nach dem ersten Online-Aufruf lokal zwischengespeichert und kann anschließend offline starten. Informationen beziehen sich auf den enthaltenen Anwendungscode.</p>
+  <p class="hint">Version 0.36 · Die Anwendung wird nach dem ersten Online-Aufruf lokal zwischengespeichert und kann anschließend offline starten. Informationen beziehen sich auf den enthaltenen Anwendungscode.</p>
  </div>
 </section>
 
@@ -553,6 +579,18 @@ body.simple-training #movementPanel{display:none!important}
   </div>
   <p class="ath-muted" id="athProfileStatus" aria-live="polite"></p>
  </div>
+ <section class="ath-dashboard" id="athDashboard" aria-live="polite">
+  <div class="ath-dashboard-head"><div><h2>Dein Trainingsfortschritt</h2><p class="ath-muted" id="athDashCycleLabel">Dein 4-Wochen-Zyklus</p></div><span class="ath-badge" id="athDashStatus">Start</span></div>
+  <div class="ath-current-week" id="athDashWeek">Woche 1 von 4</div>
+  <div class="ath-cycle-track" id="athDashWeeks"></div>
+  <div class="ath-dash-grid">
+   <div class="ath-dash-tile"><div class="ath-dash-label">Zuletzt absolviert</div><div class="ath-dash-main" id="athDashLast">Noch kein Training</div><div class="ath-dash-sub" id="athDashLastSub">Nach dem ersten Abschluss erscheint hier dein letzter Trainingstag.</div></div>
+   <div class="ath-dash-tile"><div class="ath-dash-label">Als Nächstes</div><div class="ath-dash-main" id="athDashNext">Woche 1 · Training A</div><div class="ath-dash-sub" id="athDashNextSub">Power & Strength</div><button class="btn primary ath-dash-action" id="athDashStart">Nächstes Training öffnen</button></div>
+  </div>
+  <div class="ath-row" style="justify-content:space-between;margin-top:13px"><strong id="athDashCount">0 von 8 Einheiten abgeschlossen</strong><span class="ath-muted" id="athDashPercent">0 %</span></div>
+  <div class="ath-progress"><span id="athDashBar"></span></div>
+  <div class="ath-session-list" id="athDashSessions"></div>
+ </section>
  <div class="ath-card">
   <strong>Trainingswoche auswählen</strong>
   <div class="ath-week" id="athWeekChoices"></div>
@@ -621,7 +659,7 @@ body.simple-training #movementPanel{display:none!important}
 <div class="actions"><button class="btn primary" id="pauseBtn">Ⅱ Pause</button><button class="btn secondary" id="nextBtn">Nächstes Signal</button><button class="btn secondary hidden" id="revealDecisionBtn">Mögliche Lösung anzeigen</button><button class="btn danger" id="stopBtn">Beenden</button></div>
 </section>
 <section id="summary" class="hidden"><div class="panel" style="text-align:center;padding:28px"><div style="font-size:48px">🏁</div><h1>Training geschafft!</h1><p>Gute Einheit. Achte auf saubere Bewegungen und ausreichend Erholung.</p><div class="stats"><div class="stat"><b id="sumSignals">0</b><span>Signale</span></div><div class="stat"><b id="sumRounds">0</b><span>Runden</span></div><div class="stat"><b id="sumTime">00:00</b><span>Zeit</span></div></div><button class="btn primary full" id="againBtn">Neue Übung einstellen</button></div></section>
-<div class="footer">Handball Reaction Trainer · v0.35</div></div>
+<div class="footer">Handball Reaction Trainer · v0.36</div></div>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -1347,6 +1385,64 @@ function plan(){
  return items;
 }
 function sessionKey(){return `c${cycle}_w${week}_${kind}`}
+
+function completedSession(c,w,k){
+ return db.history.some(h=>Number(h.cycle||1)===c&&Number(h.week)===w&&h.kind===k);
+}
+function getCycleProgress(c){
+ const sessions=[];
+ for(let w=1;w<=4;w++)for(const k of ['A','B'])sessions.push({cycle:c,week:w,kind:k,done:completedSession(c,w,k)});
+ return sessions;
+}
+function nextOpenSession(){
+ const sessions=getCycleProgress(cycle);
+ return sessions.find(s=>!s.done)||null;
+}
+function formatHistoryDate(h){
+ if(h.savedAt){const d=new Date(h.savedAt);if(!Number.isNaN(d.getTime()))return d.toLocaleDateString('de-DE');}
+ return h.date||'Datum unbekannt';
+}
+function renderDashboard(){
+ const progress=getCycleProgress(cycle),done=progress.filter(s=>s.done).length,next=nextOpenSession();
+ const allCycles=db.history.map(h=>Number(h.cycle)||1);
+ cycle=Math.max(1,...allCycles,cycle);
+ const latest=db.history.slice().sort((a,b)=>{
+  const ta=a.savedAt?new Date(a.savedAt).getTime():0,tb=b.savedAt?new Date(b.savedAt).getTime():0;
+  return tb-ta;
+ })[0];
+ $('athDashCycleLabel').textContent=`${activeProfile().name} · Zyklus ${cycle}`;
+ $('athDashWeeks').innerHTML=Array.from({length:4},(_,i)=>{
+  const w=i+1,wd=progress.filter(s=>s.week===w&&s.done).length;
+  const isCurrent=next?next.week===w:done===8&&w===4;
+  return `<div class="ath-week-segment ${wd===2?'done':''} ${isCurrent?'active':''}"><b>Woche ${w}</b><span>${wd}/2 Einheiten</span></div>`;
+ }).join('');
+ $('athDashSessions').innerHTML=progress.map(s=>{
+  const label=`W${s.week} · ${s.kind}`;
+  const isNext=next&&s.week===next.week&&s.kind===next.kind;
+  return `<div class="ath-session-chip ${s.done?'done':''} ${isNext?'next':''}">${s.done?'✓ ':''}${label}${isNext?' · Nächste':''}</div>`;
+ }).join('');
+ $('athDashCount').textContent=`${done} von 8 Einheiten abgeschlossen`;
+ $('athDashPercent').textContent=`${Math.round(done/8*100)} %`;
+ $('athDashBar').style.width=(done/8*100)+'%';
+ $('athDashLast').textContent=latest?`Woche ${latest.week} · Training ${latest.kind}`:'Noch kein Training';
+ $('athDashLastSub').textContent=latest?`${formatHistoryDate(latest)} · Zyklus ${latest.cycle||1} · ${latest.done}/${latest.total} Übungen${latest.note?' · '+esc(latest.note):''}`:'Nach dem ersten Abschluss erscheint hier dein letzter Trainingstag.';
+ if(next){
+  $('athDashStatus').textContent=done===0?'Noch nicht gestartet':'Im Training';
+  $('athDashWeek').textContent=`Woche ${next.week} von 4`;
+  $('athDashNext').textContent=`Woche ${next.week} · Training ${next.kind}`;
+  $('athDashNextSub').textContent=next.kind==='A'?'Power & Strength':'Speed & Reaction';
+  $('athDashStart').textContent='Nächstes Training öffnen';
+  $('athDashStart').disabled=false;
+ }else{
+  $('athDashStatus').textContent='Zyklus abgeschlossen';
+  $('athDashWeek').textContent='Alle 4 Wochen abgeschlossen';
+  $('athDashNext').textContent='Neuen Zyklus starten';
+  $('athDashNextSub').textContent='Alle 8 Einheiten sind dokumentiert. Die Historie bleibt erhalten.';
+  $('athDashStart').textContent='Neuen Zyklus starten';
+  $('athDashStart').disabled=false;
+ }
+}
+
 function render(){
  document.querySelectorAll('#athWeekChoices button').forEach(b=>b.classList.toggle('active',+b.dataset.week===week));
  $('athA').classList.toggle('active',kind==='A');$('athB').classList.toggle('active',kind==='B');
@@ -1359,6 +1455,7 @@ function render(){
  $('athProgressText').textContent=`${done} von ${items.length} Übungen erledigt`;
  $('athProgressBar').style.width=(done/items.length*100)+'%';
  $('athNote').value=db.notes?.[key]||'';
+ renderDashboard();
  $('athNextCycleWrap').classList.toggle('hidden',week!==4);
 }
 function testRender(){
@@ -1381,6 +1478,7 @@ function chartFor(t){
 }
 function renderCharts(){$('athCharts').innerHTML=tests.map(chartFor).join('');}
 function renderHistory(){
+ renderDashboard();
  if(!db.history.length){$('athHistory').innerHTML='<p class="ath-muted">Noch keine abgeschlossenen Einheiten gespeichert.</p>';return}
  $('athHistory').innerHTML=db.history.slice().reverse().map(h=>`<div class="ath-history"><strong>${esc(h.date)} · Zyklus ${h.cycle||1}, Woche ${h.week} · Training ${h.kind}</strong><br>${h.done}/${h.total} Übungen abgehakt${h.note?' · '+esc(h.note):''}</div>`).join('');
 }
@@ -1408,6 +1506,15 @@ $('athRenameProfile').onclick=()=>{
  if(root.profiles.some(x=>x.id!==p.id&&x.name.toLocaleLowerCase()===name.toLocaleLowerCase())){alert('Ein Profil mit diesem Namen existiert bereits.');return;}
  p.name=name;save();renderProfiles();
 };
+$('athDashStart').onclick=()=>{
+ const next=nextOpenSession();
+ if(!next){
+  $('athNextCycle').click();
+  return;
+ }
+ week=next.week;kind=next.kind;render();
+ $('athSessionTitle').scrollIntoView({behavior:'smooth',block:'start'});
+};
 $('athNextCycle').onclick=()=>{
  if(!confirm(`Zyklus ${cycle} ist abgeschlossen. Den nächsten 4-Wochen-Zyklus für ${activeProfile().name} starten? Die bisherige Historie bleibt erhalten.`))return;
  cycle++;week=1;kind='A';save();render();testRender();renderCharts();
@@ -1434,7 +1541,21 @@ $('athA').onclick=()=>{kind='A';render()};$('athB').onclick=()=>{kind='B';render
 $('athExerciseList').addEventListener('change',e=>{const c=e.target.closest('[data-ath-check]');if(!c)return;db.checks[c.dataset.athCheck]=c.checked;save();render()});
 $('athNote').addEventListener('input',e=>{db.notes=db.notes||{};db.notes[sessionKey()]=e.target.value;save()});
 $('athResetChecks').onclick=()=>{const prefix=sessionKey()+'_';Object.keys(db.checks).forEach(k=>{if(k.startsWith(prefix))delete db.checks[k]});save();render()};
-$('athFinish').onclick=()=>{const items=plan(),key=sessionKey(),done=items.filter((x,i)=>db.checks[key+'_'+i]).length;if(!done){alert('Bitte hake mindestens eine absolvierte Übung ab.');return}db.history.push({date:new Date().toLocaleDateString('de-DE'),cycle,week,kind,done,total:items.length,note:db.notes?.[key]||''});save();renderHistory();$('athSaveStatus').textContent='Training wurde in der Historie gespeichert.'};
+$('athFinish').onclick=()=>{
+ const items=plan(),key=sessionKey(),done=items.filter((x,i)=>db.checks[key+'_'+i]).length;
+ if(!done){alert('Bitte hake mindestens eine absolvierte Übung ab.');return;}
+ const existing=db.history.find(h=>Number(h.cycle||1)===cycle&&Number(h.week)===week&&h.kind===kind);
+ if(existing){
+  if(!confirm('Diese Einheit ist bereits in der Trainingshistorie gespeichert. Möchtest du den gespeicherten Eintrag aktualisieren?'))return;
+  existing.date=new Date().toLocaleDateString('de-DE');existing.savedAt=new Date().toISOString();existing.done=done;existing.total=items.length;existing.note=db.notes?.[key]||'';
+ }else{
+  db.history.push({date:new Date().toLocaleDateString('de-DE'),savedAt:new Date().toISOString(),cycle,week,kind,done,total:items.length,note:db.notes?.[key]||''});
+ }
+ save();renderHistory();
+ const next=nextOpenSession();
+ if(next){week=next.week;kind=next.kind;render();$('athSaveStatus').textContent=`Training gespeichert. Als Nächstes: Woche ${week}, Training ${kind}.`;}
+ else{$('athSaveStatus').textContent='Alle 8 Einheiten dieses Zyklus sind abgeschlossen. Glückwunsch!';renderDashboard();}
+};
 $('athTestWeekChoices').addEventListener('click',e=>{const b=e.target.closest('[data-test-week]');if(!b)return;testWeek=+b.dataset.testWeek;testRender()});
 $('athSaveTest').onclick=saveTest;
 $('athExport').onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='handball-athletiktraining-backup.json';a.click();URL.revokeObjectURL(url)};
