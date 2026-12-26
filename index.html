@@ -68,7 +68,7 @@ body.simple-training #movementPanel{display:none!important}
 
 
 
-/* v0.25: photo-led exercise cards matching the approved reference design */
+/* v0.26: photo-led exercise cards matching the approved reference design */
 #athleticsPage .ath-ex{display:grid;grid-template-columns:1fr;gap:12px;padding:18px 0;border-top:1px solid #293a52}
 #athleticsPage .ath-ex-main{display:grid;grid-template-columns:1fr;gap:10px}
 #athleticsPage .ath-ex h3{margin:0 0 5px;font-size:19px}
@@ -105,7 +105,7 @@ body.simple-training #movementPanel{display:none!important}
  #athleticsPage .ath-photo-frame img{aspect-ratio:0.95}
 }
 
-/* v0.25 – Athletiktraining: photo-led coaching cards */
+/* v0.26 – Athletiktraining: photo-led coaching cards */
 #athleticsPage{max-width:1120px;padding-top:8px}
 #athleticsPage .ath-card{background:linear-gradient(145deg,#12243b,#0b1729 72%);border:1px solid #31547b;box-shadow:0 10px 28px #0003}
 #athleticsPage .ath-ex{display:block;position:relative;background:linear-gradient(145deg,#10243c,#09172a);border:1px solid #4774a4;border-radius:17px;padding:14px;margin:16px 0 20px;box-shadow:0 7px 20px #0003}
@@ -174,6 +174,36 @@ body.simple-training #movementPanel{display:none!important}
  #athleticsPage .ath-photo-frame .ath-photo-label{font-size:9px}
 }
 
+
+/* v0.26 – Lesbarkeit der Fotosequenzen und eindeutige Bewegungsphasen */
+#athleticsPage .ath-photo-sequence{padding:9px;background:linear-gradient(145deg,#071426,#0b1c31);border-color:#5b83ad}
+#athleticsPage .ath-photo-grid{gap:16px;align-items:start}
+#athleticsPage .ath-photo-frame{padding:5px 5px 0;background:#142b45;border:1px solid #6f96bf;border-radius:12px;overflow:visible}
+#athleticsPage .ath-photo-frame:not(:last-child):after{content:'➜';right:-19px;top:38%;width:22px;height:28px;font-size:22px;color:#75c8ff;text-shadow:0 2px 7px #00152b}
+#athleticsPage .ath-photo-frame img{aspect-ratio:1/1;object-fit:cover;object-position:center;border-radius:8px}
+#athleticsPage .ath-photo-frame .ath-photo-number{display:none}
+#athleticsPage .ath-photo-frame .ath-photo-label{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:8px 3px 9px;margin:0;text-align:left;color:#f4f8ff;font-size:12px;font-weight:800;line-height:1.2}
+#athleticsPage .ath-photo-label b{display:inline-grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border-radius:50%;background:#0868b9;border:1px solid #b8e1ff;color:white;font-size:13px}
+#athleticsPage .ath-photo-label span{min-width:0}
+#athleticsPage .ath-steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#athleticsPage .ath-step{padding:10px;background:#0b1b2e;border-color:#46698e}
+#athleticsPage .ath-step b{font-size:12px}
+#athleticsPage .ath-step span{font-size:12px;line-height:1.4}
+#athleticsPage .ath-code{min-width:46px;text-align:center}
+@media(max-width:700px){
+ #athleticsPage .ath-photo-grid{gap:13px}
+ #athleticsPage .ath-photo-frame:not(:last-child):after{right:-17px;top:35%;font-size:20px}
+ #athleticsPage .ath-photo-frame .ath-photo-label{font-size:10px;min-height:50px;gap:4px;padding:7px 2px}
+ #athleticsPage .ath-photo-label b{flex-basis:22px;width:22px;height:22px;font-size:11px}
+ #athleticsPage .ath-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:390px){
+ #athleticsPage .ath-photo-grid{gap:10px}
+ #athleticsPage .ath-photo-frame img{aspect-ratio:.82}
+ #athleticsPage .ath-photo-frame:not(:last-child):after{right:-14px;font-size:18px}
+ #athleticsPage .ath-photo-frame .ath-photo-label{font-size:9px;min-height:48px}
+}
+
 </style>
 
 <meta name="theme-color" content="#070d18">
@@ -183,7 +213,7 @@ body.simple-training #movementPanel{display:none!important}
 </head>
 <body>
 <div class="app">
-<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="header-actions"><button class="btn secondary" id="openAthleticsBtn" type="button">🏃 Athletiktraining</button><button class="btn secondary" id="openInfoBtn" type="button">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.25</div></div></header>
+<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="header-actions"><button class="btn secondary" id="openAthleticsBtn" type="button">🏃 Athletiktraining</button><button class="btn secondary" id="openInfoBtn" type="button">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.26</div></div></header>
 <main id="setup">
 <h1>Reaktion. Bewegung. Handball.</h1><p class="intro">Reaktion, Bewegung und Handballtraining – direkt über iPhone oder iPad.</p>
 <div class="layout"><section>
@@ -277,10 +307,10 @@ body.simple-training #movementPanel{display:none!important}
  </div>
  <div class="panel">
   <h2>Hinweis für die Veröffentlichung bei GitHub Pages</h2>
-  <p>Der Reaction Trainer wird über eine GitHub-Pages-Adresse bereitgestellt. Für die Offline-Funktion reicht es ab Version 0.21 nicht mehr, nur die HTML-Datei hochzuladen: Die zusätzlichen Dateien müssen ebenfalls im selben Projektordner liegen wie die Startdatei.</p>
+  <p>Der Reaction Trainer wird über eine GitHub-Pages-Adresse bereitgestellt. Für die Offline-Funktion reicht es ab Version 0.26 nicht mehr, nur die HTML-Datei hochzuladen: Die zusätzlichen Dateien müssen ebenfalls im selben Projektordner liegen wie die Startdatei.</p>
   <div class="instructions">
-   <strong>Einmalige Einrichtung bzw. Aktualisierung auf Version 0.21</strong>
-   <p>1. Das ZIP-Paket v0.21 entpacken.</p>
+   <strong>Einmalige Einrichtung bzw. Aktualisierung auf Version 0.26</strong>
+   <p>1. Das ZIP-Paket v0.26 entpacken.</p>
    <p>2. Alle enthaltenen Dateien in den Hauptordner des GitHub-Projekts „handball-reaction-trainer“ hochladen.</p>
    <p>3. Die Datei <strong>index.html</strong> ersetzt die bisherige Startdatei. Die Dateien <strong>sw.js</strong>, <strong>manifest.webmanifest</strong>, <strong>icon.svg</strong>, <strong>icon-512.png</strong> und <strong>apple-touch-icon.png</strong> müssen daneben im selben Ordner liegen.</p>
    <p>4. Danach bleibt der bisherige GitHub-Pages-Link unverändert. Beim nächsten Aufruf wird die neue Version geladen.</p>
@@ -345,7 +375,7 @@ body.simple-training #movementPanel{display:none!important}
  <div class="panel">
   <h2>Für Eltern und Trainer</h2>
   <p>Die Anwendung ist als einfache Trainingshilfe gedacht. Sie speichert keine Spielerprofile und übermittelt keine Trainingsdaten. Das iPad oder Smartphone dient lediglich als Bildschirm für die wechselnden Trainingssignale.</p>
-  <p class="hint">Version 0.22 · Die Anwendung wird nach dem ersten Online-Aufruf lokal zwischengespeichert und kann anschließend offline starten. Informationen beziehen sich auf den enthaltenen Anwendungscode.</p>
+  <p class="hint">Version 0.26 · Die Anwendung wird nach dem ersten Online-Aufruf lokal zwischengespeichert und kann anschließend offline starten. Informationen beziehen sich auf den enthaltenen Anwendungscode.</p>
  </div>
 </section>
 
@@ -424,7 +454,7 @@ body.simple-training #movementPanel{display:none!important}
 <div class="actions"><button class="btn primary" id="pauseBtn">Ⅱ Pause</button><button class="btn secondary" id="nextBtn">Nächstes Signal</button><button class="btn secondary hidden" id="revealDecisionBtn">Mögliche Lösung anzeigen</button><button class="btn danger" id="stopBtn">Beenden</button></div>
 </section>
 <section id="summary" class="hidden"><div class="panel" style="text-align:center;padding:28px"><div style="font-size:48px">🏁</div><h1>Training geschafft!</h1><p>Gute Einheit. Achte auf saubere Bewegungen und ausreichend Erholung.</p><div class="stats"><div class="stat"><b id="sumSignals">0</b><span>Signale</span></div><div class="stat"><b id="sumRounds">0</b><span>Runden</span></div><div class="stat"><b id="sumTime">00:00</b><span>Zeit</span></div></div><button class="btn primary full" id="againBtn">Neue Übung einstellen</button></div></section>
-<div class="footer">Handball Reaction Trainer · v0.25</div></div>
+<div class="footer">Handball Reaction Trainer · v0.26</div></div>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -1098,8 +1128,13 @@ function art(type,name){
  const photoMap={snap:'snap-down',jump:'squat-jump',broad:'standweitsprung',pogo:'pogo-jumps'};
  const stem=photoMap[type];
  if(!stem) return `<div class="ath-no-photo"><strong>Fotoanleitung wird ergänzt</strong><span>Für diese Übung zeigen wir bewusst keine fremde oder unpassende Aufnahme. Die konkreten Ausführungsschritte und Technikhinweise stehen direkt darunter.</span></div>`;
- const labels={snap:['Ausgangsposition','Schnell absenken','Position halten'],jump:['Vorbereiten','Abspringen','Flugphase / landen'],broad:['Ausholen','Absprung','Flug & Landung'],pogo:['Aufrecht starten','Klein abspringen','Leise landen']}[type];
- return `<figure class="ath-photo-sequence"><div class="ath-photo-grid">${[1,2,3].map(n=>`<div class="ath-photo-frame"><img src="./assets/${stem}-${n}.jpg" alt="${esc(name)} – Phase ${n}: ${labels[n-1]}" loading="lazy"><span class="ath-photo-number">${n}</span><span class="ath-photo-label">${labels[n-1]}</span></div>`).join('')}</div></figure>`;
+ const labels={
+  snap:['Ausgangsposition','Schnell absenken','Position halten'],
+  jump:['Vorbereiten','Abspringen','Landung stabilisieren'],
+  broad:['Ausholen','Absprung nach vorn','Landung stabilisieren'],
+  pogo:['Aufrecht starten','Klein abspringen','Leise landen']
+ }[type];
+ return `<figure class="ath-photo-sequence" aria-label="Fotoreihe: ${esc(name)}"><div class="ath-photo-grid">${[1,2,3].map(n=>`<div class="ath-photo-frame"><img src="./assets/${stem}-${n}.jpg" alt="${esc(name)} – Phase ${n}: ${labels[n-1]}" loading="lazy"><div class="ath-photo-label"><b>${n}</b><span>${labels[n-1]}</span></div></div>`).join('')}</div></figure>`;
 }
 function makeEx(item,idx,sessionKey){
  const key=sessionKey+'_'+idx,checked=!!db.checks[key],seq=exerciseSequence(item[3],item[0]);
@@ -1108,7 +1143,12 @@ function makeEx(item,idx,sessionKey){
  const code=(kind==='A'?'A':'B')+(idx+1);
  const category=['snap','jump','pogo','broad','sidejump','skater','onejump','box'].includes(item[3])?'Plyometrie':(['pull','rotate','band'].includes(item[3])?'Schulter & Band':['run','side','back','feet','rope'].includes(item[3])?'Speed & Fußarbeit':'Kraft & Stabilität');
  const dose=String(item[1]).replace(/\s*·\s*/g,' | ');
- const detail=`<div class="ath-steps"><div class="ath-step"><b>1 · Start</b><span>${esc(seq.labels[0])}</span></div><div class="ath-step"><b>2 · Bewegung</b><span>${esc(seq.labels[1])}</span></div><div class="ath-step"><b>3 · Ende</b><span>${esc(seq.labels[2])}</span></div></div><div class="ath-difference">${esc(seq.cue)}${seq.diff?' '+esc(seq.diff):''}</div>`;
+ const phaseLabels = item[3]==='jump'
+  ? ['Vorbereiten: leicht in die Knie gehen und Spannung aufbauen.','Abspringen: beidbeinig kräftig nach oben drücken und Arme mitnehmen.','Flugphase: Körper strecken, Blick nach vorn.','Landen: leise auf beiden Füßen landen und 2 Sekunden stabil halten.']
+  : item[3]==='broad'
+  ? ['Ausholen: Knie beugen, Arme nach hinten führen.','Absprung: beidbeinig kräftig nach vorn abspringen.','Flugphase: Beine nach vorn bringen, Oberkörper kontrollieren.','Landen: beidbeinig weich landen und stabil stehen bleiben.']
+  : [seq.labels[0],seq.labels[1],seq.labels[2]];
+const detail=`<div class="ath-steps">${phaseLabels.map((label,i)=>`<div class="ath-step"><b>${i+1} · ${phaseLabels.length===4?['Vorbereitung','Absprung','Flugphase','Landung'][i]:['Start','Bewegung','Ende'][i]}</b><span>${esc(label)}</span></div>`).join('')}</div><div class="ath-difference">${esc(seq.cue)}${seq.diff?' '+esc(seq.diff):''}</div>`;
  return `<article class="ath-ex"><div class="ath-ex-main"><div class="ath-ex-head"><span class="ath-code">${code}</span><div class="ath-title-wrap"><h3>${esc(item[0])}</h3><span class="ath-category">⚡ ${category}</span></div></div><div class="ath-dose-line"><span>${esc(dose)}</span><span>Pause: ${restFor(item[3])}</span></div><p class="ath-description">${esc(item[2])}</p><div class="ath-coach-layout">${visual}<aside class="ath-coach-side"><div class="ath-important"><h4>◎ Wichtig:</h4><ul class="ath-checklist">${checks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="ath-muscles">${bodyMap(item[3])}<div class="ath-muscle-copy"><strong>Trainiert:</strong>${esc(muscles)}</div></div></aside></div><details class="ath-detail"><summary class="ath-detail-toggle">Video / Details · Bewegung Schritt für Schritt</summary>${detail}</details><label class="ath-done"><input type="checkbox" data-ath-check="${esc(key)}" ${checked?'checked':''}> Übung erledigt</label></div></article>`;
 }
 function plan(){
