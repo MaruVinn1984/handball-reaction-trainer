@@ -258,7 +258,7 @@ body.simple-training #movementPanel{display:none!important}
 </head>
 <body>
 <div class="app">
-<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="header-actions"><button class="btn secondary" id="openAthleticsBtn" type="button">🏃 Athletiktraining</button><button class="btn secondary" id="openInfoBtn" type="button">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.28</div></div></header>
+<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="header-actions"><button class="btn secondary" id="openAthleticsBtn" type="button">🏃 Athletiktraining</button><button class="btn secondary" id="openInfoBtn" type="button">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.29</div></div></header>
 <main id="setup">
 <h1>Reaktion. Bewegung. Handball.</h1><p class="intro">Reaktion, Bewegung und Handballtraining – direkt über iPhone oder iPad.</p>
 <div class="layout"><section>
@@ -355,7 +355,7 @@ body.simple-training #movementPanel{display:none!important}
   <p>Der Reaction Trainer wird über eine GitHub-Pages-Adresse bereitgestellt. Für die Offline-Funktion reicht es ab Version 0.27 nicht mehr, nur die HTML-Datei hochzuladen: Die zusätzlichen Dateien müssen ebenfalls im selben Projektordner liegen wie die Startdatei.</p>
   <div class="instructions">
    <strong>Einmalige Einrichtung bzw. Aktualisierung auf Version 0.27</strong>
-   <p>1. Das ZIP-Paket v0.28 entpacken.</p>
+   <p>1. Das ZIP-Paket v0.29 entpacken.</p>
    <p>2. Alle enthaltenen Dateien in den Hauptordner des GitHub-Projekts „handball-reaction-trainer“ hochladen.</p>
    <p>3. Die Datei <strong>index.html</strong> ersetzt die bisherige Startdatei. Die Dateien <strong>sw.js</strong>, <strong>manifest.webmanifest</strong>, <strong>icon.svg</strong>, <strong>icon-512.png</strong> und <strong>apple-touch-icon.png</strong> müssen daneben im selben Ordner liegen.</p>
    <p>4. Danach bleibt der bisherige GitHub-Pages-Link unverändert. Beim nächsten Aufruf wird die neue Version geladen.</p>
@@ -1251,7 +1251,8 @@ function render(){
  let sectionAt=0;$('athExerciseList').innerHTML=items.map((x,i)=>{let head='';while(sectionAt<sections.length&&sections[sectionAt][1]===i){head+=`<h3 class="ath-section-title">${sections[sectionAt][0]}</h3>`;sectionAt++}return head+makeEx(x,i,key)}).join('');
  $('athProgressText').textContent=`${done} von ${items.length} Übungen erledigt`;
  $('athProgressBar').style.width=(done/items.length*100)+'%';
- $('athNote').value=db.notes?.[key]||'';\n $('athNextCycleWrap').classList.toggle('hidden',week!==4);
+ $('athNote').value=db.notes?.[key]||'';
+ $('athNextCycleWrap').classList.toggle('hidden',week!==4);
 }
 function testRender(){
  document.querySelectorAll('[data-test-week]').forEach(b=>b.classList.toggle('active',+b.dataset.testWeek===testWeek));
