@@ -258,7 +258,7 @@ body.simple-training #movementPanel{display:none!important}
 </head>
 <body>
 <div class="app">
-<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="header-actions"><button class="btn secondary" id="openAthleticsBtn" type="button">🏃 Athletiktraining</button><button class="btn secondary" id="openInfoBtn" type="button">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.29</div></div></header>
+<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="header-actions"><button class="btn secondary" id="openAthleticsBtn" type="button">🏃 Athletiktraining</button><button class="btn secondary" id="openInfoBtn" type="button">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.30</div></div></header>
 <main id="setup">
 <h1>Reaktion. Bewegung. Handball.</h1><p class="intro">Reaktion, Bewegung und Handballtraining – direkt über iPhone oder iPad.</p>
 <div class="layout"><section>
@@ -355,7 +355,7 @@ body.simple-training #movementPanel{display:none!important}
   <p>Der Reaction Trainer wird über eine GitHub-Pages-Adresse bereitgestellt. Für die Offline-Funktion reicht es ab Version 0.27 nicht mehr, nur die HTML-Datei hochzuladen: Die zusätzlichen Dateien müssen ebenfalls im selben Projektordner liegen wie die Startdatei.</p>
   <div class="instructions">
    <strong>Einmalige Einrichtung bzw. Aktualisierung auf Version 0.27</strong>
-   <p>1. Das ZIP-Paket v0.29 entpacken.</p>
+   <p>1. Das ZIP-Paket v0.30 entpacken.</p>
    <p>2. Alle enthaltenen Dateien in den Hauptordner des GitHub-Projekts „handball-reaction-trainer“ hochladen.</p>
    <p>3. Die Datei <strong>index.html</strong> ersetzt die bisherige Startdatei. Die Dateien <strong>sw.js</strong>, <strong>manifest.webmanifest</strong>, <strong>icon.svg</strong>, <strong>icon-512.png</strong> und <strong>apple-touch-icon.png</strong> müssen daneben im selben Ordner liegen.</p>
    <p>4. Danach bleibt der bisherige GitHub-Pages-Link unverändert. Beim nächsten Aufruf wird die neue Version geladen.</p>
@@ -420,7 +420,7 @@ body.simple-training #movementPanel{display:none!important}
  <div class="panel">
   <h2>Für Eltern und Trainer</h2>
   <p>Die Anwendung ist als einfache Trainingshilfe gedacht. Spielerprofile und Trainingsfortschritte werden ausschließlich lokal im Browser gespeichert und nicht an einen Server übermittelt. Das iPad oder Smartphone dient lediglich als Bildschirm für die wechselnden Trainingssignale.</p>
-  <p class="hint">Version 0.29 · Die Anwendung wird nach dem ersten Online-Aufruf lokal zwischengespeichert und kann anschließend offline starten. Informationen beziehen sich auf den enthaltenen Anwendungscode.</p>
+  <p class="hint">Version 0.30 · Die Anwendung wird nach dem ersten Online-Aufruf lokal zwischengespeichert und kann anschließend offline starten. Informationen beziehen sich auf den enthaltenen Anwendungscode.</p>
  </div>
 </section>
 
@@ -485,6 +485,7 @@ body.simple-training #movementPanel{display:none!important}
    <button class="ath-choice active" data-test-week="1">Start · W1</button>
    <button class="ath-choice" data-test-week="4">Ende · W4</button>
   </div>
+  <p class="ath-muted" style="margin:12px 0">Seitwärtssprung-Test: Eine flache Linie am Boden verwenden. Nur das Standbein belastet den Boden; seitlich über die Linie und kontrolliert zurückspringen. Jede saubere Landung auf der jeweils anderen Seite zählt. Oberkörper ruhig halten, Knie in Richtung Fußspitze. Bei Schmerz oder unsicherer Landung sofort abbrechen.</p>
   <div class="ath-testgrid" id="athTestFields"></div>
   <div class="field"><label for="athLanding">Landekontrolle / Notiz</label><textarea id="athLanding" rows="2" placeholder="Leise Landung, Knie stabil, Position kurz gehalten …"></textarea></div>
   <button class="btn primary" id="athSaveTest">Testergebnisse speichern</button>
@@ -514,7 +515,7 @@ body.simple-training #movementPanel{display:none!important}
 <div class="actions"><button class="btn primary" id="pauseBtn">Ⅱ Pause</button><button class="btn secondary" id="nextBtn">Nächstes Signal</button><button class="btn secondary hidden" id="revealDecisionBtn">Mögliche Lösung anzeigen</button><button class="btn danger" id="stopBtn">Beenden</button></div>
 </section>
 <section id="summary" class="hidden"><div class="panel" style="text-align:center;padding:28px"><div style="font-size:48px">🏁</div><h1>Training geschafft!</h1><p>Gute Einheit. Achte auf saubere Bewegungen und ausreichend Erholung.</p><div class="stats"><div class="stat"><b id="sumSignals">0</b><span>Signale</span></div><div class="stat"><b id="sumRounds">0</b><span>Runden</span></div><div class="stat"><b id="sumTime">00:00</b><span>Zeit</span></div></div><button class="btn primary full" id="againBtn">Neue Übung einstellen</button></div></section>
-<div class="footer">Handball Reaction Trainer · v0.29</div></div>
+<div class="footer">Handball Reaction Trainer · v0.30</div></div>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -1060,8 +1061,8 @@ const tests=[
  {id:'broad',label:'Standweitsprung',unit:'cm',help:'3 Versuche; besten technisch sauberen Wert notieren.'},
  {id:'sprint',label:'5-m-Sprint',unit:'Sek.',help:'3 Versuche; Zeit notieren. Gleiche Startposition.'},
  {id:'rope',label:'Seilspringen in 30 Sek.',unit:'Sprünge',help:'Saubere Sprünge in 30 Sekunden zählen.'},
- {id:'left',label:'Einbeinstand links',unit:'Sek.',help:'Bis maximal 30 Sekunden; bei deutlichem Ausgleich abbrechen.'},
- {id:'right',label:'Einbeinstand rechts',unit:'Sek.',help:'Bis maximal 30 Sekunden; bei deutlichem Ausgleich abbrechen.'}
+ {id:'sideLeft',label:'Einbeiniger Seitwärtssprung links',unit:'Sprünge',help:'15 Sekunden auf dem linken Bein seitlich über eine Linie und zurück springen. Jede saubere Landung auf der anderen Seite zählt; 2 Versuche, besten Wert notieren.'},
+ {id:'sideRight',label:'Einbeiniger Seitwärtssprung rechts',unit:'Sprünge',help:'15 Sekunden auf dem rechten Bein seitlich über eine Linie und zurück springen. Jede saubere Landung auf der anderen Seite zählt; 2 Versuche, besten Wert notieren.'}
 ];
 let week=1,kind='A',testWeek=1,cycle=1;
 let root={profiles:[],activeProfileId:null};
