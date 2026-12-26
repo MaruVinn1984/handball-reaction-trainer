@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a1020">
-<title>Handball Reaction Trainer · 0.25</title>
+<title>Handball Reaction Trainer · 0.32</title>
 <style>
 :root{--bg:#0a1020;--panel:#151f32;--panel2:#1d2b43;--line:#30435f;--muted:#a9b8ce;--white:#f7f9fd;--accent:#78b5ff}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}button,input,select{font:inherit}.app{max-width:1100px;margin:auto;padding:16px 0 32px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.brand{font-weight:950;letter-spacing:.08em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.2em;margin-top:3px}.version{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:7px 10px}
@@ -249,7 +249,37 @@ body.simple-training #movementPanel{display:none!important}
 #athleticsPage .ath-profile-card select{background:#0b1b2e;color:#eef6ff;border:1px solid #527da8;border-radius:10px;padding:11px 12px;font:inherit}
 #athleticsPage .ath-profile-card .btn{white-space:nowrap}
 #athleticsPage .ath-profile-card .ath-muted{font-size:13px}
-\n</style>
+\n
+/* v0.32 – persistent main register between reaction and athletic training */
+.main-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 22px;padding:7px;background:#101b2d;border:1px solid #304a69;border-radius:17px}
+.main-tab{display:flex;align-items:center;justify-content:center;gap:12px;min-height:70px;padding:12px 14px;border:2px solid #3b5677;border-radius:13px;background:#1a2a41;color:#dceaff;text-align:left;cursor:pointer}
+.main-tab strong{display:block;font-size:clamp(15px,2.4vw,19px);line-height:1.2}
+.main-tab small{display:block;margin-top:4px;color:#a9bdd5;font-size:12px;font-weight:600}
+.main-tab .tab-icon{font-size:clamp(24px,4vw,31px);line-height:1}
+.main-tab.active{background:linear-gradient(135deg,#1765a8,#168bd0);border-color:#8acbff;color:#fff;box-shadow:0 0 0 2px #4ba9f5 inset,0 5px 16px #0076c533}
+.main-tab.active small{color:#e0f3ff}
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.info-top{padding:9px 12px;font-size:13px}
+@media(max-width:600px){
+ header{align-items:flex-start;gap:10px}
+ .brand{font-size:18px;line-height:1.15}
+ .brand small{font-size:9px}
+ .header-actions{gap:6px;max-width:52%}
+ .info-top{font-size:11px;padding:8px 9px}
+ .version{font-size:10px;padding:6px 8px}
+ .main-tabs{gap:7px;padding:6px;margin:10px 0 18px}
+ .main-tab{min-height:76px;padding:10px 7px;gap:7px;justify-content:flex-start}
+ .main-tab strong{font-size:14px}
+ .main-tab small{font-size:10px;line-height:1.2}
+ .main-tab .tab-icon{font-size:24px}
+}
+@media(max-width:380px){
+ .main-tab{gap:5px;padding:8px 5px}
+ .main-tab strong{font-size:12px}
+ .main-tab small{font-size:9px}
+}
+
+</style>
 
 <meta name="theme-color" content="#070d18">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -258,7 +288,11 @@ body.simple-training #movementPanel{display:none!important}
 </head>
 <body>
 <div class="app">
-<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="header-actions"><button class="btn secondary" id="openAthleticsBtn" type="button">🏃 Athletiktraining</button><button class="btn secondary" id="openInfoBtn" type="button">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.31</div></div></header>
+<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="header-actions"><button class="btn secondary info-top" id="openInfoBtn" type="button">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.32</div></div></header>
+<nav class="main-tabs" aria-label="Trainingsbereich">
+ <button class="main-tab active" id="openReactionBtn" type="button" aria-current="page"><span class="tab-icon">⚡</span><span><strong>Reaktion & Bewegung</strong><small>Reaktionstraining</small></span></button>
+ <button class="main-tab" id="openAthleticsBtn" type="button"><span class="tab-icon">🏃</span><span><strong>Athletiktraining</strong><small>Kraft · Sprung · Stabilität</small></span></button>
+</nav>
 <main id="setup">
 <h1>Reaktion. Bewegung. Handball.</h1><p class="intro">Reaktion, Bewegung und Handballtraining – direkt über iPhone oder iPad.</p>
 <div class="layout"><section>
@@ -355,7 +389,7 @@ body.simple-training #movementPanel{display:none!important}
   <p>Der Reaction Trainer wird über eine GitHub-Pages-Adresse bereitgestellt. Für die Offline-Funktion reicht es ab Version 0.27 nicht mehr, nur die HTML-Datei hochzuladen: Die zusätzlichen Dateien müssen ebenfalls im selben Projektordner liegen wie die Startdatei.</p>
   <div class="instructions">
    <strong>Einmalige Einrichtung bzw. Aktualisierung auf Version 0.27</strong>
-   <p>1. Das ZIP-Paket v0.31 entpacken.</p>
+   <p>1. Das ZIP-Paket v0.32 entpacken.</p>
    <p>2. Alle enthaltenen Dateien in den Hauptordner des GitHub-Projekts „handball-reaction-trainer“ hochladen.</p>
    <p>3. Die Datei <strong>index.html</strong> ersetzt die bisherige Startdatei. Die Dateien <strong>sw.js</strong>, <strong>manifest.webmanifest</strong>, <strong>icon.svg</strong>, <strong>icon-512.png</strong> und <strong>apple-touch-icon.png</strong> müssen daneben im selben Ordner liegen.</p>
    <p>4. Danach bleibt der bisherige GitHub-Pages-Link unverändert. Beim nächsten Aufruf wird die neue Version geladen.</p>
@@ -420,16 +454,12 @@ body.simple-training #movementPanel{display:none!important}
  <div class="panel">
   <h2>Für Eltern und Trainer</h2>
   <p>Die Anwendung ist als einfache Trainingshilfe gedacht. Spielerprofile und Trainingsfortschritte werden ausschließlich lokal im Browser gespeichert und nicht an einen Server übermittelt. Das iPad oder Smartphone dient lediglich als Bildschirm für die wechselnden Trainingssignale.</p>
-  <p class="hint">Version 0.31 · Die Anwendung wird nach dem ersten Online-Aufruf lokal zwischengespeichert und kann anschließend offline starten. Informationen beziehen sich auf den enthaltenen Anwendungscode.</p>
+  <p class="hint">Version 0.32 · Die Anwendung wird nach dem ersten Online-Aufruf lokal zwischengespeichert und kann anschließend offline starten. Informationen beziehen sich auf den enthaltenen Anwendungscode.</p>
  </div>
 </section>
 
 
 <section id="athleticsPage" class="hidden">
- <div class="actions" style="justify-content:space-between;margin-bottom:12px">
-  <button class="btn secondary" id="athBackBtn">← Zurück</button>
-  <span class="hint">ATHLETIKTRAINING · U13</span>
- </div>
  <div class="panel">
   <h1>Athletiktraining</h1>
   <p class="intro">Progressiver 4-Wochen-Trainingszyklus · 2 Einheiten pro Woche · ca. 25–30 Minuten</p>
@@ -517,7 +547,7 @@ body.simple-training #movementPanel{display:none!important}
 <div class="actions"><button class="btn primary" id="pauseBtn">Ⅱ Pause</button><button class="btn secondary" id="nextBtn">Nächstes Signal</button><button class="btn secondary hidden" id="revealDecisionBtn">Mögliche Lösung anzeigen</button><button class="btn danger" id="stopBtn">Beenden</button></div>
 </section>
 <section id="summary" class="hidden"><div class="panel" style="text-align:center;padding:28px"><div style="font-size:48px">🏁</div><h1>Training geschafft!</h1><p>Gute Einheit. Achte auf saubere Bewegungen und ausreichend Erholung.</p><div class="stats"><div class="stat"><b id="sumSignals">0</b><span>Signale</span></div><div class="stat"><b id="sumRounds">0</b><span>Runden</span></div><div class="stat"><b id="sumTime">00:00</b><span>Zeit</span></div></div><button class="btn primary full" id="againBtn">Neue Übung einstellen</button></div></section>
-<div class="footer">Handball Reaction Trainer · v0.31</div></div>
+<div class="footer">Handball Reaction Trainer · v0.32</div></div>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -1309,9 +1339,21 @@ $('athNextCycle').onclick=()=>{
  cycle++;week=1;kind='A';save();render();testRender();renderCharts();
  $('athSaveStatus').textContent=`Zyklus ${cycle} gestartet. Die Übungen werden wiederholt; steigere nur bei sauberer Technik.`;
 };
-function openAth(){['setup','infoPage','workout','summary'].forEach(id=>$(id).classList.add('hidden'));$('athleticsPage').classList.remove('hidden');renderProfiles();render();testRender();renderCharts();renderHistory()}
-function back(){ $('athleticsPage').classList.add('hidden');$('setup').classList.remove('hidden'); }
-$('openAthleticsBtn').addEventListener('click',openAth);$('athBackBtn').addEventListener('click',back);
+function setMainTab(which){
+ const ath=which==='athletics';
+ ['setup','infoPage','workout','summary'].forEach(id=>$(id).classList.add('hidden'));
+ $('athleticsPage').classList.toggle('hidden',!ath);
+ if(!ath)$('setup').classList.remove('hidden');
+ $('openReactionBtn').classList.toggle('active',!ath);
+ $('openReactionBtn').toggleAttribute('aria-current',!ath);
+ $('openAthleticsBtn').classList.toggle('active',ath);
+ $('openAthleticsBtn').toggleAttribute('aria-current',ath);
+ if(ath){renderProfiles();render();testRender();renderCharts();renderHistory();}
+}
+function openAth(){setMainTab('athletics')}
+function back(){setMainTab('reaction')}
+$('openAthleticsBtn').addEventListener('click',openAth);
+$('openReactionBtn').addEventListener('click',back);
 $('athWeekChoices').innerHTML=Array.from({length:4},(_,i)=>`<button class="ath-choice ${i===0?'active':''}" data-week="${i+1}">${i+1}</button>`).join('');
 $('athWeekChoices').addEventListener('click',e=>{const b=e.target.closest('[data-week]');if(!b)return;week=+b.dataset.week;render()});
 $('athA').onclick=()=>{kind='A';render()};$('athB').onclick=()=>{kind='B';render()};
