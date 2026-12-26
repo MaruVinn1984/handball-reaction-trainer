@@ -258,7 +258,7 @@ body.simple-training #movementPanel{display:none!important}
 </head>
 <body>
 <div class="app">
-<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="header-actions"><button class="btn secondary" id="openAthleticsBtn" type="button">🏃 Athletiktraining</button><button class="btn secondary" id="openInfoBtn" type="button">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.30</div></div></header>
+<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="header-actions"><button class="btn secondary" id="openAthleticsBtn" type="button">🏃 Athletiktraining</button><button class="btn secondary" id="openInfoBtn" type="button">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.31</div></div></header>
 <main id="setup">
 <h1>Reaktion. Bewegung. Handball.</h1><p class="intro">Reaktion, Bewegung und Handballtraining – direkt über iPhone oder iPad.</p>
 <div class="layout"><section>
@@ -355,7 +355,7 @@ body.simple-training #movementPanel{display:none!important}
   <p>Der Reaction Trainer wird über eine GitHub-Pages-Adresse bereitgestellt. Für die Offline-Funktion reicht es ab Version 0.27 nicht mehr, nur die HTML-Datei hochzuladen: Die zusätzlichen Dateien müssen ebenfalls im selben Projektordner liegen wie die Startdatei.</p>
   <div class="instructions">
    <strong>Einmalige Einrichtung bzw. Aktualisierung auf Version 0.27</strong>
-   <p>1. Das ZIP-Paket v0.30 entpacken.</p>
+   <p>1. Das ZIP-Paket v0.31 entpacken.</p>
    <p>2. Alle enthaltenen Dateien in den Hauptordner des GitHub-Projekts „handball-reaction-trainer“ hochladen.</p>
    <p>3. Die Datei <strong>index.html</strong> ersetzt die bisherige Startdatei. Die Dateien <strong>sw.js</strong>, <strong>manifest.webmanifest</strong>, <strong>icon.svg</strong>, <strong>icon-512.png</strong> und <strong>apple-touch-icon.png</strong> müssen daneben im selben Ordner liegen.</p>
    <p>4. Danach bleibt der bisherige GitHub-Pages-Link unverändert. Beim nächsten Aufruf wird die neue Version geladen.</p>
@@ -420,7 +420,7 @@ body.simple-training #movementPanel{display:none!important}
  <div class="panel">
   <h2>Für Eltern und Trainer</h2>
   <p>Die Anwendung ist als einfache Trainingshilfe gedacht. Spielerprofile und Trainingsfortschritte werden ausschließlich lokal im Browser gespeichert und nicht an einen Server übermittelt. Das iPad oder Smartphone dient lediglich als Bildschirm für die wechselnden Trainingssignale.</p>
-  <p class="hint">Version 0.30 · Die Anwendung wird nach dem ersten Online-Aufruf lokal zwischengespeichert und kann anschließend offline starten. Informationen beziehen sich auf den enthaltenen Anwendungscode.</p>
+  <p class="hint">Version 0.31 · Die Anwendung wird nach dem ersten Online-Aufruf lokal zwischengespeichert und kann anschließend offline starten. Informationen beziehen sich auf den enthaltenen Anwendungscode.</p>
  </div>
 </section>
 
@@ -435,6 +435,8 @@ body.simple-training #movementPanel{display:none!important}
   <p class="intro">Progressiver 4-Wochen-Trainingszyklus · 2 Einheiten pro Woche · ca. 25–30 Minuten</p>
   <p class="hint">Training A – Power & Strength · Training B – Speed & Reaction</p>
   <div class="ath-difference"><strong>Snap Down oder Squat Jump?</strong><br>Snap Down: schnell in die Athletik-Grundstellung sinken – die Füße bleiben am Boden. Squat Jump: aus der Kniebeuge abspringen, kurz fliegen und kontrolliert landen. Die Bewegungsbilder zeigen jeweils Start, Bewegung und Ende.</div>
+  <div class="ath-difference"><strong>Sprungprogression:</strong> Pogo Jumps kommen ab Woche 3 dazu und werden in Woche 4 mit bewusst niedrigem Umfang wiederholt. Kleine, federnde Sprünge aus dem Sprunggelenk – nicht maximal hochspringen.</div>
+  <div class="ath-warning"><strong>Nächster Aufbau-Schritt – Box Jumps:</strong> erst in einem späteren Aufbauzyklus ab Woche 7 einführen, wenn die beidbeinige Landung sicher und leise gelingt. Nur eine niedrige, stabile Sprungbox verwenden, oben stabil landen und kontrolliert heruntersteigen. Nicht von der Box herunterspringen.</div>
  </div>
  <div class="ath-card ath-profile-card">
   <div class="ath-row" style="justify-content:space-between;align-items:center">
@@ -515,7 +517,7 @@ body.simple-training #movementPanel{display:none!important}
 <div class="actions"><button class="btn primary" id="pauseBtn">Ⅱ Pause</button><button class="btn secondary" id="nextBtn">Nächstes Signal</button><button class="btn secondary hidden" id="revealDecisionBtn">Mögliche Lösung anzeigen</button><button class="btn danger" id="stopBtn">Beenden</button></div>
 </section>
 <section id="summary" class="hidden"><div class="panel" style="text-align:center;padding:28px"><div style="font-size:48px">🏁</div><h1>Training geschafft!</h1><p>Gute Einheit. Achte auf saubere Bewegungen und ausreichend Erholung.</p><div class="stats"><div class="stat"><b id="sumSignals">0</b><span>Signale</span></div><div class="stat"><b id="sumRounds">0</b><span>Runden</span></div><div class="stat"><b id="sumTime">00:00</b><span>Zeit</span></div></div><button class="btn primary full" id="againBtn">Neue Übung einstellen</button></div></section>
-<div class="footer">Handball Reaction Trainer · v0.30</div></div>
+<div class="footer">Handball Reaction Trainer · v0.31</div></div>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -1024,7 +1026,7 @@ const plyo={
  'Snap Down':['2 × 4','Aufrecht starten, Arme hoch. Schnell in eine stabile Athletikposition sinken und zwei Sekunden halten.','snap'],
  'Squat Jump mit Landestopp':['2 × 4','Leicht in die Knie gehen, explosiv springen, leise landen und zwei Sekunden stabilisieren.','jump'],
  'Squat Jump':['2 × 3–4','Aus leichter Kniebeuge beidbeinig abspringen, leise landen und die Position kontrollieren.','jump'],
- 'Pogo Jumps':['2 × 6–8 kleine Sprünge','Kleine rhythmische Sprünge aus dem Sprunggelenk; Knie nur leicht gebeugt.','pogo'],
+ 'Pogo Jumps':['2 × 6–8 kleine Sprünge','Beidbeinig aus dem Sprunggelenk federnd hochspringen. Nur wenig Kniebeugung, kleine Sprunghöhe und kurze, leise Bodenkontakte. Aufrecht bleiben; bei nachlassender Kontrolle Satz beenden.','pogo'],
  'Seitlicher Sprung mit Halten':['2 × 3 je Seite','Seitlich von einem Bein auf das andere springen und die Landung zwei Sekunden halten.','sidejump'],
  'Standweitsprung':['2 × 3','Beidbeinig abspringen, Arme mitnehmen, weich landen und stabilisieren.','broad'],
  'Einbeiniger Vorwärtssprung mit Halten':['2 × 3 je Bein','Einbeinig nach vorn springen, weich landen und die Position kurz stabil halten. Nur bei sicherer Kontrolle.','onejump'],
