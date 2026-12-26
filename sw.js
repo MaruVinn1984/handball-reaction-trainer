@@ -1,4 +1,4 @@
-const CACHE_NAME = 'handball-reaction-trainer-v023';
+const CACHE_NAME = 'handball-reaction-trainer-v024';
 const APP_FILES = [
   './',
   './index.html',
@@ -6,48 +6,22 @@ const APP_FILES = [
   './icon.svg',
   './icon-512.png',
   './apple-touch-icon.png',
-  './assets/snap-down.jpg','./assets/squat-jump.jpg','./assets/pogo-jumps.jpg','./assets/lateral-jump.jpg'
+  './assets/snap-down-1.jpg','./assets/snap-down-2.jpg','./assets/snap-down-3.jpg',
+  './assets/squat-jump-1.jpg','./assets/squat-jump-2.jpg','./assets/squat-jump-3.jpg',
+  './assets/standweitsprung-1.jpg','./assets/standweitsprung-2.jpg','./assets/standweitsprung-3.jpg',
+  './assets/pogo-jumps-1.jpg','./assets/pogo-jumps-2.jpg','./assets/pogo-jumps-3.jpg'
 ];
-
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_FILES))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)).then(() => self.skipWaiting()));
 });
-
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(
-        keys.filter(key => key.startsWith('handball-reaction-trainer-') && key !== CACHE_NAME)
-            .map(key => caches.delete(key))
-      ))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('handball-reaction-trainer-') && key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
-
 self.addEventListener('fetch', event => {
-  const request = event.request;
-  if (request.method !== 'GET') return;
-  const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
-
-  if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request)
-        .then(response => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
-          return response;
-        })
-        .catch(async () => (await caches.match('./index.html')) || (await caches.match('./')))
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(request).then(cached => cached || fetch(request))
-  );
+  if (event.request.method !== 'GET') return;
+  event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
+    const copy = response.clone();
+    if (response.ok && new URL(event.request.url).origin === self.location.origin) caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+    return response;
+  }).catch(() => caches.match('./index.html'))));
 });
