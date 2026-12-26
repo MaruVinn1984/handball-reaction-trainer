@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a1020">
-<title>Handball Reaction Trainer · 0.36</title>
+<title>Handball Reaction Trainer · 0.37</title>
 <style>
 :root{--bg:#0a1020;--panel:#151f32;--panel2:#1d2b43;--line:#30435f;--muted:#a9b8ce;--white:#f7f9fd;--accent:#78b5ff}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}button,input,select{font:inherit}.app{max-width:1100px;margin:auto;padding:16px 0 32px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.brand{font-weight:950;letter-spacing:.08em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.2em;margin-top:3px}.version{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:7px 10px}
@@ -250,7 +250,7 @@ body.simple-training #movementPanel{display:none!important}
 #athleticsPage .ath-profile-card .btn{white-space:nowrap}
 #athleticsPage .ath-profile-card .ath-muted{font-size:13px}
 \n
-/* v0.36 – persistent main register between reaction and athletic training */
+/* v0.37 – persistent main register between reaction and athletic training */
 .main-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 22px;padding:7px;background:#101b2d;border:1px solid #304a69;border-radius:17px}
 .main-tab{display:flex;align-items:center;justify-content:center;gap:12px;min-height:70px;padding:12px 14px;border:2px solid #3b5677;border-radius:13px;background:#1a2a41;color:#dceaff;text-align:left;cursor:pointer}
 .main-tab strong{display:block;font-size:clamp(15px,2.4vw,19px);line-height:1.2}
@@ -280,7 +280,7 @@ body.simple-training #movementPanel{display:none!important}
 }
 
 
-/* v0.36 – clear visual chapter markers while scrolling through a session */
+/* v0.37 – clear visual chapter markers while scrolling through a session */
 .ath-section-title{
  display:flex;align-items:center;gap:13px;
  margin:34px 0 16px!important;padding:14px 16px!important;
@@ -311,7 +311,7 @@ body.simple-training #movementPanel{display:none!important}
 }
 
 
-/* v0.36 – collapsible training chapters and per-exercise media/details */
+/* v0.37 – collapsible training chapters and per-exercise media/details */
 .ath-section-group{margin:30px 0 34px;border-radius:17px}
 .ath-section-group>.ath-section-title{
  list-style:none;display:flex;align-items:center;gap:13px;
@@ -354,7 +354,7 @@ body.simple-training #movementPanel{display:none!important}
 }
 
 
-/* v0.36 – personal training progress dashboard */
+/* v0.37 – personal training progress dashboard */
 #athleticsPage .ath-dashboard{background:linear-gradient(145deg,#173454,#0d1b2d 78%);border:1px solid #4779a8;border-radius:18px;padding:17px;margin:12px 0}
 #athleticsPage .ath-dashboard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 #athleticsPage .ath-dashboard h2{margin:0 0 4px;font-size:21px}
@@ -388,7 +388,7 @@ body.simple-training #movementPanel{display:none!important}
 </head>
 <body>
 <div class="app">
-<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="header-actions"><button class="btn secondary info-top" id="openInfoBtn" type="button">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.36</div></div></header>
+<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="header-actions"><button class="btn secondary info-top" id="openInfoBtn" type="button">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.37</div></div></header>
 <nav class="main-tabs" aria-label="Trainingsbereich">
  <button class="main-tab active" id="openReactionBtn" type="button" aria-current="page"><span class="tab-icon">⚡</span><span><strong>Reaktion & Bewegung</strong><small>Reaktionstraining</small></span></button>
  <button class="main-tab" id="openAthleticsBtn" type="button"><span class="tab-icon">🏃</span><span><strong>Athletiktraining</strong><small>Kraft · Sprung · Stabilität</small></span></button>
@@ -489,7 +489,7 @@ body.simple-training #movementPanel{display:none!important}
   <p>Der Reaction Trainer wird über eine GitHub-Pages-Adresse bereitgestellt. Für die Offline-Funktion reicht es ab Version 0.27 nicht mehr, nur die HTML-Datei hochzuladen: Die zusätzlichen Dateien müssen ebenfalls im selben Projektordner liegen wie die Startdatei.</p>
   <div class="instructions">
    <strong>Einmalige Einrichtung bzw. Aktualisierung auf Version 0.27</strong>
-   <p>1. Das ZIP-Paket v0.36 entpacken.</p>
+   <p>1. Das ZIP-Paket v0.37 entpacken.</p>
    <p>2. Alle enthaltenen Dateien in den Hauptordner des GitHub-Projekts „handball-reaction-trainer“ hochladen.</p>
    <p>3. Die Datei <strong>index.html</strong> ersetzt die bisherige Startdatei. Die Dateien <strong>sw.js</strong>, <strong>manifest.webmanifest</strong>, <strong>icon.svg</strong>, <strong>icon-512.png</strong> und <strong>apple-touch-icon.png</strong> müssen daneben im selben Ordner liegen.</p>
    <p>4. Danach bleibt der bisherige GitHub-Pages-Link unverändert. Beim nächsten Aufruf wird die neue Version geladen.</p>
@@ -554,7 +554,7 @@ body.simple-training #movementPanel{display:none!important}
  <div class="panel">
   <h2>Für Eltern und Trainer</h2>
   <p>Die Anwendung ist als einfache Trainingshilfe gedacht. Spielerprofile und Trainingsfortschritte werden ausschließlich lokal im Browser gespeichert und nicht an einen Server übermittelt. Das iPad oder Smartphone dient lediglich als Bildschirm für die wechselnden Trainingssignale.</p>
-  <p class="hint">Version 0.36 · Die Anwendung wird nach dem ersten Online-Aufruf lokal zwischengespeichert und kann anschließend offline starten. Informationen beziehen sich auf den enthaltenen Anwendungscode.</p>
+  <p class="hint">Version 0.37 · Die Anwendung wird nach dem ersten Online-Aufruf lokal zwischengespeichert und kann anschließend offline starten. Informationen beziehen sich auf den enthaltenen Anwendungscode.</p>
  </div>
 </section>
 
@@ -580,7 +580,7 @@ body.simple-training #movementPanel{display:none!important}
   <p class="ath-muted" id="athProfileStatus" aria-live="polite"></p>
  </div>
  <section class="ath-dashboard" id="athDashboard" aria-live="polite">
-  <div class="ath-dashboard-head"><div><h2>Dein Trainingsfortschritt</h2><p class="ath-muted" id="athDashCycleLabel">Dein 4-Wochen-Zyklus</p></div><span class="ath-badge" id="athDashStatus">Start</span></div>
+  <div class="ath-dashboard-head"><div><h2>Dein Trainingsfortschritt</h2><p class="ath-muted" id="athDashCycleLabel">Dein 4-Wochen-Zyklus</p><p class="ath-dash-sub">Freie Trainingswahl: Du kannst jede Woche A oder B trainieren – auch dieselbe Einheit mehrfach. Die Empfehlung zeigt nur den vorgesehenen Planablauf.</p></div><span class="ath-badge" id="athDashStatus">Start</span></div>
   <div class="ath-current-week" id="athDashWeek">Woche 1 von 4</div>
   <div class="ath-cycle-track" id="athDashWeeks"></div>
   <div class="ath-dash-grid">
@@ -598,7 +598,7 @@ body.simple-training #movementPanel{display:none!important}
    <button class="ath-choice active" id="athA">Training A · Power & Strength</button>
    <button class="ath-choice" id="athB">Training B · Speed & Reaction</button>
   </div>
-  <p class="ath-muted" id="athWeekFocus"></p>
+  <p class="ath-muted" id="athWeekFocus"></p>\n  <p class="ath-muted">Du entscheidest selbst, was du trainierst. Die Woche und Einheit lassen sich frei auswählen; auch Wiederholungen (z. B. Training B zweimal) werden einzeln in der Historie gespeichert. Die Fortschrittsanzeige zeigt, welche Plan-Einheiten bereits mindestens einmal absolviert wurden.</p>
  </div>
  <div class="ath-card">
   <div class="ath-session-top"><div class="ath-row" style="justify-content:space-between">
@@ -659,7 +659,7 @@ body.simple-training #movementPanel{display:none!important}
 <div class="actions"><button class="btn primary" id="pauseBtn">Ⅱ Pause</button><button class="btn secondary" id="nextBtn">Nächstes Signal</button><button class="btn secondary hidden" id="revealDecisionBtn">Mögliche Lösung anzeigen</button><button class="btn danger" id="stopBtn">Beenden</button></div>
 </section>
 <section id="summary" class="hidden"><div class="panel" style="text-align:center;padding:28px"><div style="font-size:48px">🏁</div><h1>Training geschafft!</h1><p>Gute Einheit. Achte auf saubere Bewegungen und ausreichend Erholung.</p><div class="stats"><div class="stat"><b id="sumSignals">0</b><span>Signale</span></div><div class="stat"><b id="sumRounds">0</b><span>Runden</span></div><div class="stat"><b id="sumTime">00:00</b><span>Zeit</span></div></div><button class="btn primary full" id="againBtn">Neue Übung einstellen</button></div></section>
-<div class="footer">Handball Reaction Trainer · v0.36</div></div>
+<div class="footer">Handball Reaction Trainer · v0.37</div></div>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -1421,7 +1421,7 @@ function renderDashboard(){
   const isNext=next&&s.week===next.week&&s.kind===next.kind;
   return `<div class="ath-session-chip ${s.done?'done':''} ${isNext?'next':''}">${s.done?'✓ ':''}${label}${isNext?' · Nächste':''}</div>`;
  }).join('');
- $('athDashCount').textContent=`${done} von 8 Einheiten abgeschlossen`;
+ $('athDashCount').textContent=`${done} von 8 Plan-Einheiten mindestens einmal absolviert`;
  $('athDashPercent').textContent=`${Math.round(done/8*100)} %`;
  $('athDashBar').style.width=(done/8*100)+'%';
  $('athDashLast').textContent=latest?`Woche ${latest.week} · Training ${latest.kind}`:'Noch kein Training';
@@ -1544,17 +1544,26 @@ $('athResetChecks').onclick=()=>{const prefix=sessionKey()+'_';Object.keys(db.ch
 $('athFinish').onclick=()=>{
  const items=plan(),key=sessionKey(),done=items.filter((x,i)=>db.checks[key+'_'+i]).length;
  if(!done){alert('Bitte hake mindestens eine absolvierte Übung ab.');return;}
- const existing=db.history.find(h=>Number(h.cycle||1)===cycle&&Number(h.week)===week&&h.kind===kind);
- if(existing){
-  if(!confirm('Diese Einheit ist bereits in der Trainingshistorie gespeichert. Möchtest du den gespeicherten Eintrag aktualisieren?'))return;
-  existing.date=new Date().toLocaleDateString('de-DE');existing.savedAt=new Date().toISOString();existing.done=done;existing.total=items.length;existing.note=db.notes?.[key]||'';
- }else{
-  db.history.push({date:new Date().toLocaleDateString('de-DE'),savedAt:new Date().toISOString(),cycle,week,kind,done,total:items.length,note:db.notes?.[key]||''});
- }
- save();renderHistory();
+ // Jede tatsächlich absolvierte Einheit wird als eigener Verlaufseintrag gespeichert.
+ // Auch dieselbe Kombination aus Woche und Training darf mehrfach vorkommen.
+ const now=new Date();
+ db.history.push({
+  date:now.toLocaleDateString('de-DE'),
+  savedAt:now.toISOString(),
+  cycle,week,kind,
+  done,total:items.length,
+  note:db.notes?.[key]||''
+ });
+ save();
+ renderHistory();
  const next=nextOpenSession();
- if(next){week=next.week;kind=next.kind;render();$('athSaveStatus').textContent=`Training gespeichert. Als Nächstes: Woche ${week}, Training ${kind}.`;}
- else{$('athSaveStatus').textContent='Alle 8 Einheiten dieses Zyklus sind abgeschlossen. Glückwunsch!';renderDashboard();}
+ if(next){
+  week=next.week;kind=next.kind;render();
+  $('athSaveStatus').textContent=`Training ${kind} in Woche ${week} gespeichert. Als Planempfehlung steht weiterhin Woche ${next.week}, Training ${next.kind} an. Du kannst die Auswahl jederzeit ändern.`;
+ }else{
+  $('athSaveStatus').textContent='Alle vorgesehenen Einheiten dieses Zyklus wurden mindestens einmal absolviert. Zusätzliche Wiederholungen bleiben ebenfalls in der Historie dokumentiert.';
+  renderDashboard();
+ }
 };
 $('athTestWeekChoices').addEventListener('click',e=>{const b=e.target.closest('[data-test-week]');if(!b)return;testWeek=+b.dataset.testWeek;testRender()});
 $('athSaveTest').onclick=saveTest;
