@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a1020">
-<title>Handball Reaction Trainer · 0.32</title>
+<title>Handball Reaction Trainer · 0.33</title>
 <style>
 :root{--bg:#0a1020;--panel:#151f32;--panel2:#1d2b43;--line:#30435f;--muted:#a9b8ce;--white:#f7f9fd;--accent:#78b5ff}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}button,input,select{font:inherit}.app{max-width:1100px;margin:auto;padding:16px 0 32px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.brand{font-weight:950;letter-spacing:.08em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.2em;margin-top:3px}.version{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:7px 10px}
@@ -250,7 +250,7 @@ body.simple-training #movementPanel{display:none!important}
 #athleticsPage .ath-profile-card .btn{white-space:nowrap}
 #athleticsPage .ath-profile-card .ath-muted{font-size:13px}
 \n
-/* v0.32 – persistent main register between reaction and athletic training */
+/* v0.33 – persistent main register between reaction and athletic training */
 .main-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 22px;padding:7px;background:#101b2d;border:1px solid #304a69;border-radius:17px}
 .main-tab{display:flex;align-items:center;justify-content:center;gap:12px;min-height:70px;padding:12px 14px;border:2px solid #3b5677;border-radius:13px;background:#1a2a41;color:#dceaff;text-align:left;cursor:pointer}
 .main-tab strong{display:block;font-size:clamp(15px,2.4vw,19px);line-height:1.2}
@@ -279,6 +279,37 @@ body.simple-training #movementPanel{display:none!important}
  .main-tab small{font-size:9px}
 }
 
+
+/* v0.33 – clear visual chapter markers while scrolling through a session */
+.ath-section-title{
+ display:flex;align-items:center;gap:13px;
+ margin:34px 0 16px!important;padding:14px 16px!important;
+ min-height:66px;border:1px solid #41688f!important;
+ border-left:6px solid #58baff!important;border-radius:14px;
+ background:linear-gradient(100deg,#193a5d 0%,#14263e 62%,#111e31 100%);
+ color:#f2f7ff!important;font-size:clamp(19px,3vw,25px)!important;
+ line-height:1.2!important;letter-spacing:.1px;
+ box-shadow:0 5px 16px #0003;
+ scroll-margin-top:16px;
+}
+.ath-section-title .section-label{
+ display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;
+ width:42px;height:42px;border-radius:11px;
+ background:#1673bd;border:1px solid #8bcaff;color:#fff;
+ font-size:20px;font-weight:850;box-shadow:inset 0 0 0 1px #ffffff20;
+}
+.ath-section-title .section-name{display:block}
+.ath-section-title.section-0{border-left-color:#58c6ff!important}
+.ath-section-title.section-1{border-left-color:#9b8cff!important;background:linear-gradient(100deg,#28264f,#17243c)}
+.ath-section-title.section-2{border-left-color:#53d6ad!important;background:linear-gradient(100deg,#173e3b,#142b38)}
+.ath-section-title.section-3{border-left-color:#ffc45c!important;background:linear-gradient(100deg,#49371e,#20283a)}
+.ath-section-title.section-4{border-left-color:#ff8c80!important;background:linear-gradient(100deg,#492a35,#20283a)}
+.ath-section-title:not(:first-child){margin-top:42px!important}
+@media(max-width:600px){
+ .ath-section-title{gap:11px;margin:29px 0 14px!important;padding:12px!important;min-height:60px;font-size:19px!important}
+ .ath-section-title .section-label{flex-basis:38px;width:38px;height:38px;font-size:18px}
+}
+
 </style>
 
 <meta name="theme-color" content="#070d18">
@@ -288,7 +319,7 @@ body.simple-training #movementPanel{display:none!important}
 </head>
 <body>
 <div class="app">
-<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="header-actions"><button class="btn secondary info-top" id="openInfoBtn" type="button">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.32</div></div></header>
+<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="header-actions"><button class="btn secondary info-top" id="openInfoBtn" type="button">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.33</div></div></header>
 <nav class="main-tabs" aria-label="Trainingsbereich">
  <button class="main-tab active" id="openReactionBtn" type="button" aria-current="page"><span class="tab-icon">⚡</span><span><strong>Reaktion & Bewegung</strong><small>Reaktionstraining</small></span></button>
  <button class="main-tab" id="openAthleticsBtn" type="button"><span class="tab-icon">🏃</span><span><strong>Athletiktraining</strong><small>Kraft · Sprung · Stabilität</small></span></button>
@@ -389,7 +420,7 @@ body.simple-training #movementPanel{display:none!important}
   <p>Der Reaction Trainer wird über eine GitHub-Pages-Adresse bereitgestellt. Für die Offline-Funktion reicht es ab Version 0.27 nicht mehr, nur die HTML-Datei hochzuladen: Die zusätzlichen Dateien müssen ebenfalls im selben Projektordner liegen wie die Startdatei.</p>
   <div class="instructions">
    <strong>Einmalige Einrichtung bzw. Aktualisierung auf Version 0.27</strong>
-   <p>1. Das ZIP-Paket v0.32 entpacken.</p>
+   <p>1. Das ZIP-Paket v0.33 entpacken.</p>
    <p>2. Alle enthaltenen Dateien in den Hauptordner des GitHub-Projekts „handball-reaction-trainer“ hochladen.</p>
    <p>3. Die Datei <strong>index.html</strong> ersetzt die bisherige Startdatei. Die Dateien <strong>sw.js</strong>, <strong>manifest.webmanifest</strong>, <strong>icon.svg</strong>, <strong>icon-512.png</strong> und <strong>apple-touch-icon.png</strong> müssen daneben im selben Ordner liegen.</p>
    <p>4. Danach bleibt der bisherige GitHub-Pages-Link unverändert. Beim nächsten Aufruf wird die neue Version geladen.</p>
@@ -547,7 +578,7 @@ body.simple-training #movementPanel{display:none!important}
 <div class="actions"><button class="btn primary" id="pauseBtn">Ⅱ Pause</button><button class="btn secondary" id="nextBtn">Nächstes Signal</button><button class="btn secondary hidden" id="revealDecisionBtn">Mögliche Lösung anzeigen</button><button class="btn danger" id="stopBtn">Beenden</button></div>
 </section>
 <section id="summary" class="hidden"><div class="panel" style="text-align:center;padding:28px"><div style="font-size:48px">🏁</div><h1>Training geschafft!</h1><p>Gute Einheit. Achte auf saubere Bewegungen und ausreichend Erholung.</p><div class="stats"><div class="stat"><b id="sumSignals">0</b><span>Signale</span></div><div class="stat"><b id="sumRounds">0</b><span>Runden</span></div><div class="stat"><b id="sumTime">00:00</b><span>Zeit</span></div></div><button class="btn primary full" id="againBtn">Neue Übung einstellen</button></div></section>
-<div class="footer">Handball Reaction Trainer · v0.32</div></div>
+<div class="footer">Handball Reaction Trainer · v0.33</div></div>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -1281,7 +1312,7 @@ function render(){
  $('athSessionSub').textContent=kind==='A'?'Schwerpunkt: Sprungkraft, Landekontrolle, funktionelle Kraft und Stabilität.':'Schwerpunkt: Fußarbeit, Reaktion, Antritt, Abbremsen und Stabilität. Keine Ballübungen.';
  const items=plan(),key=sessionKey(),done=items.filter((x,i)=>db.checks[key+'_'+i]).length;
  const sections=kind==='A'?[['A · Aufwärmen',0],['B · Plyometrie – Wochenprogression',6],['C/D · Funktionelle Kraft, Schulter & Abschluss',9]]:[['A · Aufwärmen',0],['B · Fußarbeit',6],['C · Reaction Trainer',9],['D · Richtungswechsel',10],['E · Stabilität',13]];
- let sectionAt=0;$('athExerciseList').innerHTML=items.map((x,i)=>{let head='';while(sectionAt<sections.length&&sections[sectionAt][1]===i){head+=`<h3 class="ath-section-title">${sections[sectionAt][0]}</h3>`;sectionAt++}return head+makeEx(x,i,key)}).join('');
+ let sectionAt=0;$('athExerciseList').innerHTML=items.map((x,i)=>{let head='';while(sectionAt<sections.length&&sections[sectionAt][1]===i){head+=`<h3 class="ath-section-title section-${sectionAt}"><span class="section-label">${sections[sectionAt][0].split(" · ")[0]}</span><span class="section-name">${sections[sectionAt][0].split(" · ").slice(1).join(" · ")}</span></h3>`;sectionAt++}return head+makeEx(x,i,key)}).join('');
  $('athProgressText').textContent=`${done} von ${items.length} Übungen erledigt`;
  $('athProgressBar').style.width=(done/items.length*100)+'%';
  $('athNote').value=db.notes?.[key]||'';
