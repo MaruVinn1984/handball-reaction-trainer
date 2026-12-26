@@ -68,7 +68,7 @@ body.simple-training #movementPanel{display:none!important}
 
 
 
-/* v0.27: photo-led exercise cards matching the approved reference design */
+/* v0.28: photo-led exercise cards matching the approved reference design */
 #athleticsPage .ath-ex{display:grid;grid-template-columns:1fr;gap:12px;padding:18px 0;border-top:1px solid #293a52}
 #athleticsPage .ath-ex-main{display:grid;grid-template-columns:1fr;gap:10px}
 #athleticsPage .ath-ex h3{margin:0 0 5px;font-size:19px}
@@ -105,7 +105,7 @@ body.simple-training #movementPanel{display:none!important}
  #athleticsPage .ath-photo-frame img{aspect-ratio:0.95}
 }
 
-/* v0.27 – Athletiktraining: photo-led coaching cards */
+/* v0.28 – Athletiktraining: photo-led coaching cards */
 #athleticsPage{max-width:1120px;padding-top:8px}
 #athleticsPage .ath-card{background:linear-gradient(145deg,#12243b,#0b1729 72%);border:1px solid #31547b;box-shadow:0 10px 28px #0003}
 #athleticsPage .ath-ex{display:block;position:relative;background:linear-gradient(145deg,#10243c,#09172a);border:1px solid #4774a4;border-radius:17px;padding:14px;margin:16px 0 20px;box-shadow:0 7px 20px #0003}
@@ -175,7 +175,7 @@ body.simple-training #movementPanel{display:none!important}
 }
 
 
-/* v0.27 – Lesbarkeit der Fotosequenzen und eindeutige Bewegungsphasen */
+/* v0.28 – Lesbarkeit der Fotosequenzen und eindeutige Bewegungsphasen */
 #athleticsPage .ath-photo-sequence{padding:9px;background:linear-gradient(145deg,#071426,#0b1c31);border-color:#5b83ad}
 #athleticsPage .ath-photo-grid{gap:16px;align-items:start}
 #athleticsPage .ath-photo-frame{padding:5px 5px 0;background:#142b45;border:1px solid #6f96bf;border-radius:12px;overflow:visible}
@@ -205,7 +205,7 @@ body.simple-training #movementPanel{display:none!important}
 }
 
 
-/* v0.27 – definitive repair: captions are a separate row below the photos */
+/* v0.28 – definitive repair: captions are a separate row below the photos */
 #athleticsPage .ath-photo-sequence{overflow:visible!important;padding:9px!important}
 #athleticsPage .ath-photo-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;align-items:start!important}
 #athleticsPage .ath-photo-frame{position:relative!important;min-width:0!important;padding:0!important;border:0!important;background:transparent!important;overflow:visible!important}
@@ -222,6 +222,29 @@ body.simple-training #movementPanel{display:none!important}
  #athleticsPage .ath-photo-sequence figcaption span{padding:7px 2px!important}
 }
 
+
+/* v0.28 – Nummern bleiben sichtbar, kurze Phasenbezeichnungen darunter */
+#athleticsPage .ath-photo-sequence{padding:8px 8px 7px;overflow:visible}
+#athleticsPage .ath-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+#athleticsPage .ath-photo-frame{position:relative;min-width:0;padding:0;background:transparent;border:0;border-radius:0;overflow:visible}
+#athleticsPage .ath-photo-frame img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;border:1px solid #6f96bf;border-radius:10px}
+#athleticsPage .ath-photo-frame .ath-photo-number{position:absolute;display:grid;place-items:center;top:7px;left:7px;bottom:auto;z-index:2;width:25px;height:25px;border-radius:50%;background:#0868b9;border:2px solid #d5edff;color:#fff;font-size:13px;font-weight:900;line-height:1;box-shadow:0 2px 6px #00152b}
+#athleticsPage .ath-photo-frame .ath-photo-label{display:flex;align-items:center;justify-content:center;min-height:27px;margin:0;padding:5px 2px 1px;color:#d9eaff;text-align:center;font-size:10px;font-weight:750;line-height:1.15;white-space:normal;overflow-wrap:anywhere}
+#athleticsPage .ath-photo-frame:not(:last-child):after{content:'➜';position:absolute;z-index:3;right:-16px;top:39%;width:22px;height:25px;display:grid;place-items:center;color:#75c8ff;font-size:21px;font-weight:1000;text-shadow:0 2px 6px #00152b;pointer-events:none}
+@media(max-width:700px){
+ #athleticsPage .ath-photo-grid{gap:9px}
+ #athleticsPage .ath-photo-frame img{aspect-ratio:.92}
+ #athleticsPage .ath-photo-frame .ath-photo-number{top:5px;left:5px;width:23px;height:23px;font-size:12px}
+ #athleticsPage .ath-photo-frame .ath-photo-label{font-size:9px;min-height:25px;padding-top:5px}
+ #athleticsPage .ath-photo-frame:not(:last-child):after{right:-15px;top:38%;font-size:19px}
+}
+@media(max-width:390px){
+ #athleticsPage .ath-photo-grid{gap:7px}
+ #athleticsPage .ath-photo-frame img{aspect-ratio:.82}
+ #athleticsPage .ath-photo-frame .ath-photo-label{font-size:8px;min-height:24px}
+ #athleticsPage .ath-photo-frame:not(:last-child):after{right:-13px;font-size:17px}
+}
+
 </style>
 
 <meta name="theme-color" content="#070d18">
@@ -231,7 +254,7 @@ body.simple-training #movementPanel{display:none!important}
 </head>
 <body>
 <div class="app">
-<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="header-actions"><button class="btn secondary" id="openAthleticsBtn" type="button">🏃 Athletiktraining</button><button class="btn secondary" id="openInfoBtn" type="button">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.27</div></div></header>
+<header><div class="brand">REACTION TRAINER<small>HANDBALL PERFORMANCE</small></div><div class="header-actions"><button class="btn secondary" id="openAthleticsBtn" type="button">🏃 Athletiktraining</button><button class="btn secondary" id="openInfoBtn" type="button">ⓘ Info & Sicherheit</button><div class="version">PROTOTYP · v0.28</div></div></header>
 <main id="setup">
 <h1>Reaktion. Bewegung. Handball.</h1><p class="intro">Reaktion, Bewegung und Handballtraining – direkt über iPhone oder iPad.</p>
 <div class="layout"><section>
@@ -328,7 +351,7 @@ body.simple-training #movementPanel{display:none!important}
   <p>Der Reaction Trainer wird über eine GitHub-Pages-Adresse bereitgestellt. Für die Offline-Funktion reicht es ab Version 0.27 nicht mehr, nur die HTML-Datei hochzuladen: Die zusätzlichen Dateien müssen ebenfalls im selben Projektordner liegen wie die Startdatei.</p>
   <div class="instructions">
    <strong>Einmalige Einrichtung bzw. Aktualisierung auf Version 0.27</strong>
-   <p>1. Das ZIP-Paket v0.27 entpacken.</p>
+   <p>1. Das ZIP-Paket v0.28 entpacken.</p>
    <p>2. Alle enthaltenen Dateien in den Hauptordner des GitHub-Projekts „handball-reaction-trainer“ hochladen.</p>
    <p>3. Die Datei <strong>index.html</strong> ersetzt die bisherige Startdatei. Die Dateien <strong>sw.js</strong>, <strong>manifest.webmanifest</strong>, <strong>icon.svg</strong>, <strong>icon-512.png</strong> und <strong>apple-touch-icon.png</strong> müssen daneben im selben Ordner liegen.</p>
    <p>4. Danach bleibt der bisherige GitHub-Pages-Link unverändert. Beim nächsten Aufruf wird die neue Version geladen.</p>
@@ -472,7 +495,7 @@ body.simple-training #movementPanel{display:none!important}
 <div class="actions"><button class="btn primary" id="pauseBtn">Ⅱ Pause</button><button class="btn secondary" id="nextBtn">Nächstes Signal</button><button class="btn secondary hidden" id="revealDecisionBtn">Mögliche Lösung anzeigen</button><button class="btn danger" id="stopBtn">Beenden</button></div>
 </section>
 <section id="summary" class="hidden"><div class="panel" style="text-align:center;padding:28px"><div style="font-size:48px">🏁</div><h1>Training geschafft!</h1><p>Gute Einheit. Achte auf saubere Bewegungen und ausreichend Erholung.</p><div class="stats"><div class="stat"><b id="sumSignals">0</b><span>Signale</span></div><div class="stat"><b id="sumRounds">0</b><span>Runden</span></div><div class="stat"><b id="sumTime">00:00</b><span>Zeit</span></div></div><button class="btn primary full" id="againBtn">Neue Übung einstellen</button></div></section>
-<div class="footer">Handball Reaction Trainer · v0.27</div></div>
+<div class="footer">Handball Reaction Trainer · v0.28</div></div>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -1147,12 +1170,12 @@ function art(type,name){
  const stem=photoMap[type];
  if(!stem) return `<div class="ath-no-photo"><strong>Fotoanleitung wird ergänzt</strong><span>Für diese Übung zeigen wir bewusst keine fremde oder unpassende Aufnahme. Die konkreten Ausführungsschritte und Technikhinweise stehen direkt darunter.</span></div>`;
  const labels={
-  snap:['Ausgangsposition','Schnell absenken','Position halten'],
-  jump:['Vorbereiten','Abspringen','Landung stabilisieren'],
-  broad:['Ausholen','Absprung nach vorn','Landung stabilisieren'],
-  pogo:['Aufrecht starten','Klein abspringen','Leise landen']
+  snap:['Start','Absenken','Halten'],
+  jump:['Vorbereiten','Abspringen','Landung'],
+  broad:['Ausholen','Absprung','Landung'],
+  pogo:['Start','Abspringen','Landen']
  }[type];
- return `<figure class="ath-photo-sequence" aria-label="Fotoreihe: ${esc(name)}"><div class="ath-photo-grid">${[1,2,3].map(n=>`<div class="ath-photo-frame"><img src="./assets/${stem}-${n}.jpg" alt="${esc(name)} – Phase ${n}: ${labels[n-1]}" loading="lazy"><div class="ath-photo-label"><b>${n}</b><span>${labels[n-1]}</span></div></div>`).join('')}</div></figure>`;
+ return `<figure class="ath-photo-sequence" aria-label="Fotoreihe: ${esc(name)}"><div class="ath-photo-grid">${[1,2,3].map(n=>`<div class="ath-photo-frame"><img src="./assets/${stem}-${n}.jpg" alt="${esc(name)} – Phase ${n}: ${labels[n-1]}" loading="lazy"><span class="ath-photo-number">${n}</span><div class="ath-photo-label">${labels[n-1]}</div></div>`).join('')}</div></figure>`;
 }
 function makeEx(item,idx,sessionKey){
  const key=sessionKey+'_'+idx,checked=!!db.checks[key],seq=exerciseSequence(item[3],item[0]);
